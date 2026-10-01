@@ -64,33 +64,36 @@ window.App = {
         });
     }
 
-    /* ----- Меню пользователя ----- */
-    const userMenu = document.querySelector('.user-menu');
-    if (!userMenu) return;
-
-    const userChip = userMenu.querySelector('.user-chip');
-
-    function closeUserMenu() {
-        if (!userMenu.classList.contains('open')) return;
-        userMenu.classList.remove('open');
-    }
-
-    window.App.registerCloser(closeUserMenu);
-
-    userChip.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const wasOpen = userMenu.classList.contains('open');
-        window.App.closeAll();
-        if (!wasOpen) {
-            userMenu.classList.add('open');
-        }
-    });
-
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('.user-menu')) closeUserMenu();
-    });
-
+    /* ----- Escape: глобальный закрыватель -----
+       Навешивается всегда, независимо от того, есть ли на
+       странице меню пользователя. Иначе на страницах без меню
+       Escape не закроет попапы, зарегистрированные через App. */
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') window.App.closeAll();
     });
+
+    /* ----- Меню пользователя ----- */
+    const userMenu = document.querySelector('.user-menu');
+    if (userMenu) {
+        const userChip = userMenu.querySelector('.user-chip');
+
+        function closeUserMenu() {
+            userMenu.classList.remove('open');
+        }
+
+        window.App.registerCloser(closeUserMenu);
+
+        userChip.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const wasOpen = userMenu.classList.contains('open');
+            window.App.closeAll();
+            if (!wasOpen) {
+                userMenu.classList.add('open');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.user-menu')) closeUserMenu();
+        });
+    }
 })();

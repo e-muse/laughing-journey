@@ -16,6 +16,19 @@
     --primary-soft: #eff6ff;
     --primary-ring: rgba(37, 99, 235, 0.18);
 
+    --accent-1: #2563eb;
+    --accent-2: #7c3aed;
+    --accent-3: #0891b2;
+
+    --level-1: #ef4444;
+    --level-2: #f97316;
+    --level-3: #f59e0b;
+    --level-4: #84cc16;
+    --level-5: #22c55e;
+
+    --progress-start: #2563eb;
+    --progress-end: #22c55e;
+
     --danger: #ef4444;
     --success: #16a34a;
     --toast-bg: #0f172a;
@@ -136,7 +149,6 @@ button { font-family: inherit; cursor: pointer; }
 /* ОБЩИЕ УТИЛИТЫ                             */
 /* ========================================= */
 
-/* обрезка длинного текста в одну строку */
 .topbar-back span,
 .user-name,
 .user-menu-name,
@@ -146,7 +158,6 @@ button { font-family: inherit; cursor: pointer; }
     white-space: nowrap;
 }
 
-/* скрытие нативных input под кастомные контролы */
 .level-button input,
 .yes-no input,
 .person-option input {
@@ -157,7 +168,6 @@ button { font-family: inherit; cursor: pointer; }
     pointer-events: none;
 }
 
-/* единый вид скроллбаров */
 .content-card::-webkit-scrollbar,
 .picker-list::-webkit-scrollbar {
     width: 20px;
@@ -187,14 +197,13 @@ button { font-family: inherit; cursor: pointer; }
     position: fixed;
     inset: 0 0 auto 0;
     height: 3px;
-    background: transparent;
     z-index: 100;
     pointer-events: none;
 }
 .progress-fill {
     height: 100%;
     width: 0;
-    background: linear-gradient(90deg, #2563eb, #22c55e);
+    background: linear-gradient(90deg, var(--progress-start), var(--progress-end));
     transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     box-shadow: 0 0 8px rgba(37, 99, 235, 0.35);
 }
@@ -212,12 +221,10 @@ button { font-family: inherit; cursor: pointer; }
     gap: 16px;
 }
 
-/* для страниц с таблицами, списками, дашбордами */
 .page--wide {
     max-width: 1280px;
 }
 
-/* на всю ширину окна — например, для больших таблиц */
 .page--full {
     max-width: none;
 }
@@ -281,14 +288,10 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .theme-toggle svg {
-    grid-area: 1 / 1;   /* обе иконки в одной ячейке — друг на друге */
+    grid-area: 1 / 1;
     transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-.theme-toggle .icon-moon {
-    opacity: 1;
-    transform: rotate(0deg);
-}
 .theme-toggle .icon-sun {
     opacity: 0;
     transform: rotate(-90deg);
@@ -321,10 +324,7 @@ button { font-family: inherit; cursor: pointer; }
     font-weight: 600;
     letter-spacing: -0.005em;
     box-shadow: var(--chip-shadow);
-    transition: background-color 0.35s ease,
-                border-color     0.15s ease,
-                box-shadow       0.35s ease,
-                color            0.35s ease;
+    transition: border-color 0.15s ease;
     max-width: 200px;
 }
 
@@ -357,7 +357,6 @@ button { font-family: inherit; cursor: pointer; }
     letter-spacing: 0.02em;
 }
 
-/* дропдаун */
 .user-menu-popup {
     position: absolute;
     top: calc(100% + 8px);
@@ -372,16 +371,23 @@ button { font-family: inherit; cursor: pointer; }
     border-radius: var(--radius);
     box-shadow: var(--shadow-lg);
 
-    display: none;
-}
-.user-menu.open .user-menu-popup {
-    display: block;
-    animation: menuIn 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px) scale(0.98);
+    transform-origin: top right;
+    pointer-events: none;
+
+    transition:
+        opacity    0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        transform  0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.22s;
 }
 
-@keyframes menuIn {
-    from { opacity: 0; transform: translateY(-4px); }
-    to   { opacity: 1; transform: translateY(0); }
+.user-menu.open .user-menu-popup {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
 }
 
 .user-menu-header {
@@ -504,12 +510,12 @@ h1 {
     border-radius: 2px;
 }
 
-.content-section[data-section="skills"]      { --accent: #2563eb; }
-.content-section[data-section="questions"]   { --accent: #7c3aed; }
-.content-section[data-section="preferences"] { --accent: #0891b2; }
+.content-section[data-section="skills"]      { --accent: var(--accent-1); }
+.content-section[data-section="questions"]   { --accent: var(--accent-2); }
+.content-section[data-section="preferences"] { --accent: var(--accent-3); }
 
 .section-description {
-    margin: 0 0 22px;
+    margin: 0 0 14px;
     font-size: 14.5px;
     line-height: 1.6;
     color: var(--text-muted);
@@ -518,23 +524,19 @@ h1 {
 /* ========================================= */
 /* ЛЕГЕНДА ШКАЛЫ                             */
 /* ========================================= */
-.scale-legend-wrap {
-    position: relative;
-    margin-bottom: 22px;
-}
-
 .scale-legend {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
+    margin-bottom: 14px;
 }
 
 .scale-chip {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 5px 11px 5px 7px;
+    gap: 6px;
+    padding: 3px 9px 3px 6px;
     font-size: 12.5px;
     font-weight: 500;
     letter-spacing: -0.005em;
@@ -546,17 +548,17 @@ h1 {
 
 .scale-chip::before {
     content: "";
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--chip-color, var(--text-subtle));
 }
 
-.scale-chip.level-1 { --chip-color: #ef4444; }
-.scale-chip.level-2 { --chip-color: #f97316; }
-.scale-chip.level-3 { --chip-color: #f59e0b; }
-.scale-chip.level-4 { --chip-color: #84cc16; }
-.scale-chip.level-5 { --chip-color: #22c55e; }
+.scale-chip.level-1 { --chip-color: var(--level-1); }
+.scale-chip.level-2 { --chip-color: var(--level-2); }
+.scale-chip.level-3 { --chip-color: var(--level-3); }
+.scale-chip.level-4 { --chip-color: var(--level-4); }
+.scale-chip.level-5 { --chip-color: var(--level-5); }
 
 /* ========================================= */
 /* ТАБЛИЦА НАВЫКОВ                           */
@@ -624,12 +626,18 @@ h1 {
 
 .level-button:hover { border-color: var(--border-strong); }
 
-.level-button:has(input:focus-visible) {
+/* ========================================= */
+/* ОБЩЕЕ СОСТОЯНИЕ ВЫБОРА                    */
+/* ========================================= */
+
+.level-button:has(input:focus-visible),
+.yes-no label:has(input:focus-visible) span {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
 }
 
-.level-button:has(input:checked) {
+.level-button:has(input:checked),
+.yes-no label:has(input:checked) span {
     background: var(--primary);
     border-color: var(--primary);
     color: #fff;
@@ -677,18 +685,6 @@ h1 {
 .yes-no label:hover span {
     border-color: var(--border-strong);
     transform: translateY(-1px);
-}
-
-.yes-no label:has(input:focus-visible) span {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-}
-
-.yes-no label:has(input:checked) span {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-    box-shadow: 0 3px 10px var(--primary-ring);
 }
 
 /* ========================================= */
@@ -907,12 +903,10 @@ h1 {
     color: #fff;
     font-weight: 600;
 }
-/* выбранный, у которого предыдущий тоже выбран — убираем верхние углы */
 .person-option.selected + .person-option.selected {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
 }
-/* выбранный, у которого следующий тоже выбран — убираем нижние углы */
 .person-option.selected:has(+ .person-option.selected) {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
@@ -1028,7 +1022,6 @@ h1 {
 
     .people-pickers { grid-template-columns: 1fr; }
 
-    /* легенда — в одну строку с горизонтальным скроллом */
     .scale-legend {
         flex-wrap: nowrap;
         justify-content: flex-start;
@@ -1042,7 +1035,7 @@ h1 {
 
     .scale-chip {
         flex: none;
-        padding: 4px 10px 4px 6px;
+        padding: 3px 9px 3px 6px;
         font-size: 12px;
     }
 
@@ -1080,7 +1073,6 @@ h1 {
     }
     .topbar-back span { max-width: 46vw; }
 
-    /* чип: аватар + стрелка, без имени */
     .user-name { display: none; }
     .user-chip {
         padding: 4px 8px 4px 4px;

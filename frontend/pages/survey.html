@@ -9,6 +9,38 @@
 </head>
 <body>
 
+<!-- SVG-спрайт -->
+<svg style="display: none">
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5"/>
+        <path d="M12 19l-7-7 7-7"/>
+    </symbol>
+
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9l6 6 6-6"/>
+    </symbol>
+
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </symbol>
+
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+    </symbol>
+
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <path d="M16 17l5-5-5-5"/>
+        <path d="M21 12H9"/>
+    </symbol>
+</svg>
+
 <div class="progress">
     <div class="progress-fill" id="progressFill"></div>
 </div>
@@ -19,35 +51,21 @@
 
     <header class="topbar">
         <a class="topbar-back" href="#">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 12H5"/>
-                <path d="M12 19l-7-7 7-7"/>
-            </svg>
+            <svg width="18" height="18"><use href="#i-back"/></svg>
             <span>Проектное планирование</span>
         </a>
 
         <div class="topbar-right">
             <button type="button" class="icon-btn theme-toggle">
-                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                </svg>
-                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="4"/>
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                </svg>
+                <svg class="icon-moon" width="18" height="18"><use href="#i-moon"/></svg>
+                <svg class="icon-sun" width="18" height="18"><use href="#i-sun"/></svg>
             </button>
 
             <div class="user-menu">
                 <button type="button" class="user-chip">
                     <span class="user-avatar">ИП</span>
                     <span class="user-name">Иван Петров</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M6 9l6 6 6-6"/>
-                    </svg>
+                    <svg width="14" height="14"><use href="#i-chevron"/></svg>
                 </button>
 
                 <div class="user-menu-popup">
@@ -60,12 +78,7 @@
                     </div>
                     <div class="user-menu-divider"></div>
                     <button type="button" class="user-menu-item is-danger">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                            <path d="M16 17l5-5-5-5"/>
-                            <path d="M21 12H9"/>
-                        </svg>
+                        <svg width="16" height="16"><use href="#i-logout"/></svg>
                         <span>Выйти из сессии</span>
                     </button>
                 </div>
@@ -90,92 +103,17 @@
                 Оцените уровень владения каждой технологией по шкале от 1 до 5.
             </p>
 
-            <div class="scale-legend-wrap">
-                <div class="scale-legend">
-                    <span class="scale-chip level-1">1 — не знаю</span>
-                    <span class="scale-chip level-2">2 — знаком</span>
-                    <span class="scale-chip level-3">3 — учебный опыт</span>
-                    <span class="scale-chip level-4">4 — углубленный опыт</span>
-                    <span class="scale-chip level-5">5 — практический опыт</span>
-                </div>
+            <div class="scale-legend">
+                <span class="scale-chip level-1">1 — не знаю</span>
+                <span class="scale-chip level-2">2 — знаком</span>
+                <span class="scale-chip level-3">3 — учебный опыт</span>
+                <span class="scale-chip level-4">4 — углубленный опыт</span>
+                <span class="scale-chip level-5">5 — практический опыт</span>
             </div>
 
             <div class="skills-table-wrap">
                 <table class="skills-table">
-                    <tbody>
-                    <tr>
-                        <td class="skill-name">Python</td>
-                        <td><label class="level-button"><input type="radio" name="python" value="1"><span>1</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="python" value="2"><span>2</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="python" value="3"><span>3</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="python" value="4"><span>4</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="python" value="5"><span>5</span></label></td>
-                    </tr>
-                    <tr>
-                        <td class="skill-name">Java</td>
-                        <td><label class="level-button"><input type="radio" name="java" value="1"><span>1</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="java" value="2"><span>2</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="java" value="3"><span>3</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="java" value="4"><span>4</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="java" value="5"><span>5</span></label></td>
-                    </tr>
-                    <tr>
-                        <td class="skill-name">C#</td>
-                        <td><label class="level-button"><input type="radio" name="csharp" value="1"><span>1</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="csharp" value="2"><span>2</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="csharp" value="3"><span>3</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="csharp" value="4"><span>4</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="csharp" value="5"><span>5</span></label></td>
-                    </tr>
-                    <tr>
-                        <td class="skill-name">C / C++</td>
-                        <td><label class="level-button"><input type="radio" name="c_cpp" value="1"><span>1</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="c_cpp" value="2"><span>2</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="c_cpp" value="3"><span>3</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="c_cpp" value="4"><span>4</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="c_cpp" value="5"><span>5</span></label></td>
-                    </tr>
-                    <tr>
-                        <td class="skill-name">JavaScript</td>
-                        <td><label class="level-button"><input type="radio" name="js" value="1"><span>1</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="js" value="2"><span>2</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="js" value="3"><span>3</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="js" value="4"><span>4</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="js" value="5"><span>5</span></label></td>
-                    </tr>
-                    <tr class="group-start">
-                        <td class="skill-name">HTML / CSS</td>
-                        <td><label class="level-button"><input type="radio" name="html_css" value="1"><span>1</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="html_css" value="2"><span>2</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="html_css" value="3"><span>3</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="html_css" value="4"><span>4</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="html_css" value="5"><span>5</span></label></td>
-                    </tr>
-                    <tr>
-                        <td class="skill-name">SQL</td>
-                        <td><label class="level-button"><input type="radio" name="sql" value="1"><span>1</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="sql" value="2"><span>2</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="sql" value="3"><span>3</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="sql" value="4"><span>4</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="sql" value="5"><span>5</span></label></td>
-                    </tr>
-                    <tr class="group-start">
-                        <td class="skill-name">Git</td>
-                        <td><label class="level-button"><input type="radio" name="git" value="1"><span>1</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="git" value="2"><span>2</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="git" value="3"><span>3</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="git" value="4"><span>4</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="git" value="5"><span>5</span></label></td>
-                    </tr>
-                    <tr>
-                        <td class="skill-name">Docker</td>
-                        <td><label class="level-button"><input type="radio" name="docker" value="1"><span>1</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="docker" value="2"><span>2</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="docker" value="3"><span>3</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="docker" value="4"><span>4</span></label></td>
-                        <td><label class="level-button"><input type="radio" name="docker" value="5"><span>5</span></label></td>
-                    </tr>
-                    </tbody>
+                    <tbody id="skillsBody"><!-- генерируется в JS --></tbody>
                 </table>
             </div>
         </section>
@@ -186,22 +124,7 @@
             <p class="section-description">
                 Ответьте на несколько вопросов о вашем подходе к работе.
             </p>
-
-            <div class="question">
-                <p class="question-text">Можете ли вы регулярно выделять время на работу над проектом?</p>
-                <div class="yes-no">
-                    <label><input type="radio" name="q1" value="yes"><span>Да</span></label>
-                    <label><input type="radio" name="q1" value="no"><span>Нет</span></label>
-                </div>
-            </div>
-
-            <div class="question">
-                <p class="question-text">Готовы ли вы самостоятельно разобраться с незнакомой технологией?</p>
-                <div class="yes-no">
-                    <label><input type="radio" name="q2" value="yes"><span>Да</span></label>
-                    <label><input type="radio" name="q2" value="no"><span>Нет</span></label>
-                </div>
-            </div>
+            <div id="questionsWrap"><!-- вопросы генерируются в JS --></div>
         </section>
 
         <!-- ПРЕДПОЧТЕНИЯ ПО КОМАНДЕ -->
@@ -212,51 +135,7 @@
                 работать в одной команде, а с кем — нет.
             </p>
 
-            <div class="people-pickers">
-
-                <div class="person-picker" data-picker="want">
-                    <button type="button" class="picker-trigger">
-                        <span class="picker-main">
-                            <span class="picker-title">Хочу с...</span>
-                        </span>
-                        <span class="picker-badge">0</span>
-                        <svg class="picker-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 9l6 6 6-6"/>
-                        </svg>
-                    </button>
-
-                    <div class="picker-popup">
-                        <div class="picker-popup-header">
-                            <span>Хочу работать с</span>
-                            <button type="button" class="picker-clear">Очистить</button>
-                        </div>
-                        <div class="picker-list" data-list="want"></div>
-                    </div>
-                </div>
-
-                <div class="person-picker" data-picker="avoid">
-                    <button type="button" class="picker-trigger">
-                        <span class="picker-main">
-                            <span class="picker-title">Не хочу с...</span>
-                        </span>
-                        <span class="picker-badge">0</span>
-                        <svg class="picker-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 9l6 6 6-6"/>
-                        </svg>
-                    </button>
-
-                    <div class="picker-popup">
-                        <div class="picker-popup-header">
-                            <span>Не хочу работать с</span>
-                            <button type="button" class="picker-clear">Очистить</button>
-                        </div>
-                        <div class="picker-list" data-list="avoid"></div>
-                    </div>
-                </div>
-
-            </div>
+            <div class="people-pickers"><!-- пикеры генерируются в JS --></div>
         </section>
 
         <div class="actions">
@@ -268,307 +147,6 @@
 <div class="toast" id="toast"></div>
 
 <script src="../scripts/common.js"></script>
-<script>
-    'use strict';
-
-    /* =============================================================
-       ДАННЫЕ
-    ============================================================= */
-    const PEOPLE = [
-        { id: 'ivanov',   name: 'Александр Иванов' },
-        { id: 'petrov',   name: 'Иван Петров' },
-        { id: 'smirnov',  name: 'Дмитрий Смирнов' },
-        { id: 'sidorov',  name: 'Максим Сидоров' },
-        { id: 'volkov',   name: 'Никита Волков' },
-        { id: 'orlov',    name: 'Сергей Орлов' },
-        { id: 'morozov',  name: 'Алексей Морозов' },
-        { id: 'kozlov',   name: 'Андрей Козлов' },
-        { id: 'novikov',  name: 'Павел Новиков' },
-        { id: 'fedorov',  name: 'Егор Фёдоров' },
-        { id: 'mihailov', name: 'Артём Михайлов' },
-        { id: 'belyaev',  name: 'Роман Беляев' },
-        { id: 'tarasov',  name: 'Кирилл Тарасов' },
-        { id: 'komarov',  name: 'Денис Комаров' }
-    ];
-
-    const SKILL_NAMES = ['python', 'java', 'csharp', 'c_cpp', 'js', 'html_css', 'sql', 'git', 'docker'];
-    const QUESTION_NAMES = ['q1', 'q2'];
-    const REQUIRED = [...SKILL_NAMES, ...QUESTION_NAMES];
-
-    /* =============================================================
-       ОТРИСОВКА СПИСКА УЧАСТНИКОВ
-    ============================================================= */
-    function escapeHtml(str) {
-        return String(str).replace(/[&<>"']/g, ch => ({
-            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[ch]));
-    }
-
-    function renderPeople() {
-        document.querySelectorAll('.picker-list').forEach(list => {
-            const type = list.dataset.list;
-            list.innerHTML = PEOPLE.map(p => `
-                <label class="person-option">
-                    <input type="checkbox" value="${escapeHtml(p.id)}" data-type="${type}">
-                    <span class="person-name">${escapeHtml(p.name)}</span>
-                </label>
-            `).join('');
-        });
-    }
-
-    /* =============================================================
-       ПИКЕРЫ
-    ============================================================= */
-    const pickers  = document.querySelectorAll('.person-picker');
-    const backdrop = document.getElementById('pickerBackdrop');
-
-    function closeAllPickers() {
-        pickers.forEach(p => {
-            if (p.classList.contains('open')) {
-                p.classList.remove('open');
-            }
-        });
-        backdrop.classList.remove('show');
-    }
-
-    /* Регистрируем в общий реестр: Escape и меню пользователя
-       автоматически закроют пикеры */
-    window.App.registerCloser(closeAllPickers);
-
-    pickers.forEach(picker => {
-        const trigger = picker.querySelector('.picker-trigger');
-        trigger.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const wasOpen = picker.classList.contains('open');
-            window.App.closeAll();
-            if (!wasOpen) {
-                picker.classList.add('open');
-                backdrop.classList.add('show');
-            }
-        });
-    });
-
-    backdrop.addEventListener('click', closeAllPickers);
-
-    /* =============================================================
-       СОСТОЯНИЕ ПИКЕРОВ
-    ============================================================= */
-    function renderPickerState() {
-        pickers.forEach(picker => {
-            const type      = picker.dataset.picker;
-            const otherType = type === 'want' ? 'avoid' : 'want';
-
-            picker.querySelectorAll('.person-option').forEach(option => {
-                const cb    = option.querySelector('input');
-                const value = cb.value;
-
-                const otherCb = option
-                    .closest('.people-pickers')
-                    .querySelector(`input[data-type="${otherType}"][value="${value}"]`);
-
-                const inOther = Boolean(otherCb && otherCb.checked);
-
-                cb.disabled = inOther;
-                option.classList.toggle('selected', cb.checked);
-                option.classList.toggle('disabled', inOther);
-            });
-
-            const titleEl  = picker.querySelector('.picker-title');
-            const main     = picker.querySelector('.picker-main');
-            const badge    = picker.querySelector('.picker-badge');
-            const clearBtn = picker.querySelector('.picker-clear');
-
-            const checked = picker.querySelectorAll('input[type="checkbox"]:checked');
-            const count   = checked.length;
-
-            main.querySelectorAll('.picker-chip').forEach(c => c.remove());
-
-            const baseLabel = type === 'want' ? 'Хочу с' : 'Не хочу с';
-
-            if (count === 0) {
-                titleEl.textContent = baseLabel + '...';
-                titleEl.classList.remove('is-filled');
-                badge.textContent = '0';
-                badge.classList.remove('is-visible');
-                clearBtn.classList.remove('is-visible');
-                return;
-            }
-
-            titleEl.textContent = baseLabel + ':';
-            titleEl.classList.add('is-filled');
-            badge.textContent = count;
-            badge.classList.add('is-visible');
-            clearBtn.classList.add('is-visible');
-
-            const names = Array.from(checked, cb =>
-                cb.closest('.person-option').querySelector('.person-name').textContent
-            );
-            const shown = names.slice(0, 2);
-            const rest  = names.length - shown.length;
-
-            shown.forEach(name => {
-                const chip = document.createElement('span');
-                chip.className = 'picker-chip';
-                chip.textContent = name.split(' ')[0];
-                main.appendChild(chip);
-            });
-
-            if (rest > 0) {
-                const more = document.createElement('span');
-                more.className = 'picker-chip';
-                more.textContent = '+' + rest;
-                main.appendChild(more);
-            }
-        });
-    }
-
-    /* =============================================================
-       ПРОГРЕСС
-    ============================================================= */
-    const progressFill = document.getElementById('progressFill');
-
-    function updateProgress() {
-        let filled = 0;
-        for (const name of REQUIRED) {
-            if (document.querySelector(`input[name="${name}"]:checked`)) filled++;
-        }
-        progressFill.style.width = Math.round((filled / REQUIRED.length) * 100) + '%';
-    }
-
-    /* =============================================================
-       ТОСТ
-    ============================================================= */
-    const toastEl = document.getElementById('toast');
-    let toastTimer = null;
-
-    function showToast(message, kind = 'success') {
-        toastEl.textContent = message;
-        toastEl.className = 'toast show is-' + kind;
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-            toastEl.classList.remove('show');
-            toastTimer = null;
-        }, 3200);
-    }
-
-    /* =============================================================
-       ОБРАБОТКА ИЗМЕНЕНИЙ
-    ============================================================= */
-    const form = document.getElementById('surveyForm');
-
-    form.addEventListener('change', (e) => {
-        const cb = e.target;
-
-        if (cb.type === 'checkbox' && cb.dataset.type) {
-            const otherType = cb.dataset.type === 'want' ? 'avoid' : 'want';
-
-            if (cb.checked) {
-                const otherCb = form.querySelector(
-                    `input[type="checkbox"][data-type="${otherType}"][value="${cb.value}"]`
-                );
-                if (otherCb) otherCb.checked = false;
-            }
-
-            renderPickerState();
-        }
-
-        const section = cb.closest('.content-section');
-        if (section) section.classList.remove('invalid');
-        cb.closest('tr, .question')?.classList.remove('field-invalid');
-
-        updateProgress();
-    });
-
-    form.querySelectorAll('.picker-clear').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const picker = btn.closest('.person-picker');
-            picker.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
-            renderPickerState();
-        });
-    });
-
-    form.addEventListener('animationend', (e) => {
-        if (e.animationName === 'shake') {
-            e.target.classList.remove('field-invalid');
-        }
-    });
-
-    /* =============================================================
-       ВАЛИДАЦИЯ И ОТПРАВКА
-    ============================================================= */
-    let invalidTimeout = null;
-
-    function findFirstInvalid() {
-        for (const name of REQUIRED) {
-            if (!form.querySelector(`input[name="${name}"]:checked`)) return name;
-        }
-        return null;
-    }
-
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
-        form.querySelectorAll('.field-invalid').forEach(el => el.classList.remove('field-invalid'));
-
-        clearTimeout(invalidTimeout);
-
-        const firstInvalid = findFirstInvalid();
-
-        if (firstInvalid) {
-            const sections = new Set();
-
-            for (const name of REQUIRED) {
-                if (form.querySelector(`input[name="${name}"]:checked`)) continue;
-
-                const el = form.querySelector(`input[name="${name}"]`);
-                const section = el.closest('.content-section');
-                if (section) sections.add(section);
-                el.closest('tr, .question')?.classList.add('field-invalid');
-            }
-
-            sections.forEach(s => s.classList.add('invalid'));
-
-            invalidTimeout = setTimeout(() => {
-                form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
-                invalidTimeout = null;
-            }, 2500);
-
-            form.querySelector(`input[name="${firstInvalid}"]`)
-                ?.closest('.content-section')
-                ?.scrollIntoView({ block: 'start' });
-
-            showToast('Заполните все обязательные поля', 'error');
-            return;
-        }
-
-        const result = { skills: {}, questions: {}, want: [], avoid: [] };
-
-        for (const name of SKILL_NAMES) {
-            result.skills[name] = Number(form.querySelector(`input[name="${name}"]:checked`).value);
-        }
-
-        for (const name of QUESTION_NAMES) {
-            result.questions[name] = form.querySelector(`input[name="${name}"]:checked`).value;
-        }
-
-        form.querySelectorAll('input[type="checkbox"][data-type="want"]:checked')
-            .forEach(cb => result.want.push(cb.value));
-
-        form.querySelectorAll('input[type="checkbox"][data-type="avoid"]:checked')
-            .forEach(cb => result.avoid.push(cb.value));
-
-        console.log('Ответы анкеты:', result);
-        showToast('Сохранено! Спасибо за ответы', 'success');
-    });
-
-    /* =============================================================
-       ИНИЦИАЛИЗАЦИЯ
-    ============================================================= */
-    renderPeople();
-    renderPickerState();
-    updateProgress();
-</script>
+<script src="../scripts/survey.js"></script>
 </body>
 </html>
