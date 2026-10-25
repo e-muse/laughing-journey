@@ -9,30 +9,31 @@
 </head>
 <body>
 
-<!-- SVG-спрайт -->
 <svg style="display: none">
     <symbol id="i-back" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M19 12H5"/>
         <path d="M12 19l-7-7 7-7"/>
     </symbol>
-
     <symbol id="i-chevron" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 9l6 6 6-6"/>
     </symbol>
-
+    <symbol id="i-help" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+        <path d="M12 17h.01"/>
+    </symbol>
     <symbol id="i-moon" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
     </symbol>
-
     <symbol id="i-sun" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="4"/>
         <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
     </symbol>
-
     <symbol id="i-logout" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
@@ -96,46 +97,76 @@
             </p>
         </header>
 
-        <!-- НАВЫКИ -->
-        <section class="content-section" data-section="skills">
-            <h2>Навыки</h2>
+        <section class="content-section" data-section="tech">
+            <h2>Технический стек</h2>
             <p class="section-description">
-                Оцените уровень владения каждой технологией по шкале от 1 до 5.
+                <span class="section-description-text">
+                    Оцените уровень владения каждой компетенцией по шкале от 1 до 5.
+                </span>
+                <button type="button" class="btn-help" id="scaleHelpBtn">
+                    <svg width="14" height="14"><use href="#i-help"/></svg>
+                    <svg class="btn-help-chevron" width="12" height="12"><use href="#i-chevron"/></svg>
+                </button>
             </p>
 
-            <div class="scale-legend">
-                <span class="scale-chip level-1">1 — не знаю</span>
-                <span class="scale-chip level-2">2 — знаком</span>
-                <span class="scale-chip level-3">3 — учебный опыт</span>
-                <span class="scale-chip level-4">4 — углубленный опыт</span>
-                <span class="scale-chip level-5">5 — практический опыт</span>
-            </div>
+            <div class="section-content">
+                <div class="scale-help open" id="techScaleHelp">
+                    <div class="scale-help-content">
+                        <ul class="scale-help-list"></ul>
+                    </div>
+                </div>
 
-            <div class="skills-table-wrap">
-                <table class="skills-table">
-                    <tbody id="skillsBody"><!-- генерируется в JS --></tbody>
-                </table>
+                <div class="skills-table-wrap">
+                    <table class="skills-table">
+                        <colgroup>
+                            <col class="col-name">
+                            <col class="col-lvl">
+                            <col class="col-lvl">
+                            <col class="col-lvl">
+                            <col class="col-lvl">
+                            <col class="col-lvl">
+                        </colgroup>
+                        <tbody></tbody>
+                    </table>
+                </div>
             </div>
         </section>
 
-        <!-- ВОПРОСЫ -->
-        <section class="content-section" data-section="questions">
-            <h2>О работе в команде</h2>
+        <section class="content-section" data-section="motivation">
+            <h2>Мотивация</h2>
             <p class="section-description">
-                Ответьте на несколько вопросов о вашем подходе к работе.
+                <span class="section-description-text">
+                    Оцените, насколько каждое утверждение соответствует причинам вашего участия.
+                </span>
+                <button type="button" class="btn-help" id="motivationScaleBtn">
+                    <svg width="14" height="14"><use href="#i-help"/></svg>
+                    <svg class="btn-help-chevron" width="12" height="12"><use href="#i-chevron"/></svg>
+                </button>
             </p>
-            <div id="questionsWrap"><!-- вопросы генерируются в JS --></div>
+
+            <div class="section-content">
+                <div class="scale-help open" id="motivationScaleHelp">
+                    <div class="scale-help-content">
+                        <ul class="scale-help-list"></ul>
+                    </div>
+                </div>
+
+                <div class="motivation-list" id="motivationWrap"></div>
+            </div>
         </section>
 
-        <!-- ПРЕДПОЧТЕНИЯ ПО КОМАНДЕ -->
         <section class="content-section" data-section="preferences">
             <h2>Предпочтения по команде</h2>
             <p class="section-description">
-                Необязательный раздел. Отметьте, с кем вам было бы комфортно
-                работать в одной команде, а с кем — нет.
+                <span class="section-description-text">
+                    Необязательный раздел. Отметьте, с кем вам было бы комфортно
+                    работать в одной команде, а с кем — нет.
+                </span>
             </p>
 
-            <div class="people-pickers"><!-- пикеры генерируются в JS --></div>
+            <div class="section-content">
+                <div class="people-pickers"></div>
+            </div>
         </section>
 
         <div class="actions">

@@ -6,8 +6,8 @@
     --surface: #ffffff;
     --surface-2: #f8fafc;
     --text: #0f172a;
-    --text-muted: #64748b;
-    --text-subtle: #94a3b8;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
     --border: #e6ebf2;
     --border-strong: #cbd5e1;
 
@@ -20,11 +20,8 @@
     --accent-2: #7c3aed;
     --accent-3: #0891b2;
 
-    --level-1: #ef4444;
-    --level-2: #f97316;
-    --level-3: #f59e0b;
-    --level-4: #84cc16;
-    --level-5: #22c55e;
+    --level-from: #ef4444;
+    --level-to:   #22c55e;
 
     --progress-start: #2563eb;
     --progress-end: #22c55e;
@@ -54,8 +51,8 @@
     --surface: #111827;
     --surface-2: #1a2231;
     --text: #e5e7eb;
-    --text-muted: #9ca3af;
-    --text-subtle: #6b7280;
+    --text-muted: #94a3b8;
+    --text-subtle: #64748b;
     --border: #1f2937;
     --border-strong: #374151;
 
@@ -510,10 +507,11 @@ h1 {
     border-radius: 2px;
 }
 
-.content-section[data-section="skills"]      { --accent: var(--accent-1); }
-.content-section[data-section="questions"]   { --accent: var(--accent-2); }
+.content-section[data-section="tech"]        { --accent: var(--accent-1); }
+.content-section[data-section="motivation"]  { --accent: var(--accent-2); }
 .content-section[data-section="preferences"] { --accent: var(--accent-3); }
 
+/* Описание секции — flex, чтобы кнопка была сразу после текста */
 .section-description {
     margin: 0 0 14px;
     font-size: 14.5px;
@@ -521,44 +519,129 @@ h1 {
     color: var(--text-muted);
 }
 
-/* ========================================= */
-/* ЛЕГЕНДА ШКАЛЫ                             */
-/* ========================================= */
-.scale-legend {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    margin-bottom: 14px;
+.section-description-text {
+    min-width: 0;
 }
 
-.scale-chip {
+/* Обертка для ограничения ширины контента */
+.section-content {
+    max-width: 770px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}
+
+/* ========================================= */
+/* КНОПКА СПРАВКИ                            */
+/* ========================================= */
+.btn-help {
+    flex: none;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 3px 9px 3px 6px;
-    font-size: 12.5px;
-    font-weight: 500;
-    letter-spacing: -0.005em;
-    color: var(--text-muted);
-    background: var(--surface-2);
+    gap: 4px;
+    padding: 4px 8px;
+    vertical-align: middle;
+    margin-left: 6px;
+
     border: 1px solid var(--border);
     border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-subtle);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 
-.scale-chip::before {
-    content: "";
-    width: 6px;
-    height: 6px;
+.btn-help:hover {
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+    color: var(--text-muted);
+}
+
+.btn-help svg {
+    display: block;
+    flex: none;
+}
+
+.btn-help-chevron {
+    transition: transform 0.25s ease;
+}
+
+/* Шеврон крутится, когда справка открыта */
+.content-section:has(.scale-help.open) .btn-help-chevron {
+    transform: rotate(-180deg);
+}
+
+/* ========================================= */
+/* СПРАВКА ПО ШКАЛЕ                          */
+/* ========================================= */
+.scale-help {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-bottom: 0;
+    transition:
+        grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        margin 0.3s ease;
+}
+
+.scale-help.open {
+    grid-template-rows: 1fr;
+    margin-bottom: 16px;
+}
+
+.scale-help-content {
+    overflow: hidden;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    transition:
+        padding 0.3s ease,
+        background 0.3s ease;
+}
+
+.scale-help.open .scale-help-content {
+    padding: 10px 14px;
+    background: var(--surface-2);
+}
+
+.scale-help-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.scale-help.open .scale-help-list {
+    opacity: 1;
+}
+
+.scale-help-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.scale-help-badge {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 50%;
-    background: var(--chip-color, var(--text-subtle));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
 }
 
-.scale-chip.level-1 { --chip-color: var(--level-1); }
-.scale-chip.level-2 { --chip-color: var(--level-2); }
-.scale-chip.level-3 { --chip-color: var(--level-3); }
-.scale-chip.level-4 { --chip-color: var(--level-4); }
-.scale-chip.level-5 { --chip-color: var(--level-5); }
+.scale-help-desc {
+    color: var(--text-muted);
+    padding-top: 2px;
+}
 
 /* ========================================= */
 /* ТАБЛИЦА НАВЫКОВ                           */
@@ -569,36 +652,28 @@ h1 {
 }
 
 .skills-table {
-    width: auto;
-    margin: 0 auto;
+    width: 100%;
+    table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0;
 }
 
+.skills-table .col-name { width: 32%; }
+.skills-table .col-lvl  { width: 13.6%; }
+
 .skills-table td {
-    padding: 8px;
+    padding: 0;
     text-align: center;
+    vertical-align: middle;
 }
-
-.skills-table tr.group-start td {
-    border-top: 1px solid var(--border);
-    padding-top: 12px;
-}
-
-.skills-table tr:has(+ tr.group-start) td {
-    padding-bottom: 12px;
-}
-
-.skills-table td:first-child { padding-left: 0; }
-.skills-table td:last-child  { padding-right: 0; }
 
 .skills-table .skill-name {
-    padding-right: 28px;
-    text-align: right;
-    font-size: 14.5px;
+    padding: 5px 8px;
+    text-align: center;
+    font-size: 14px;
     font-weight: 600;
     letter-spacing: -0.01em;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .level-button {
@@ -606,25 +681,87 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 5px 3px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+}
 
-    width: 68px;
+.level-button-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 120px;
     height: 40px;
-
+    margin: 0 auto;
     border: 1px solid var(--border);
     border-radius: var(--radius-xs);
     background: var(--surface-2);
     color: var(--text-subtle);
-
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 600;
-
-    cursor: pointer;
-    user-select: none;
-
     transition: border-color 0.18s, background 0.18s, color 0.18s;
 }
 
-.level-button:hover { border-color: var(--border-strong); }
+.level-button:hover .level-button-visual {
+    border-color: var(--border-strong);
+}
+
+.level-button:has(input:focus-visible) .level-button-visual {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.level-button:has(input:checked) .level-button-visual {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px var(--primary-ring);
+}
+
+/* ========================================= */
+/* РАЗДЕЛИТЕЛИ ТАБЛИЦЫ                       */
+/* ========================================= */
+.skills-table tr.group-title td {
+    position: relative;
+    padding: 14px 0;
+    text-align: center;
+    border: none;
+    line-height: 1.2;
+}
+
+.skills-table tr.group-title:first-of-type td {
+    padding-top: 4px;
+}
+
+.skills-table tr.group-title td::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: var(--border);
+    transform: translateY(-50%);
+}
+
+.group-title-text {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding: 0 12px;
+    background: var(--surface);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+}
 
 /* ========================================= */
 /* ОБЩЕЕ СОСТОЯНИЕ ВЫБОРА                    */
@@ -634,14 +771,6 @@ h1 {
 .yes-no label:has(input:focus-visible) span {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
-}
-
-.level-button:has(input:checked),
-.yes-no label:has(input:checked) span {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-    box-shadow: 0 3px 10px var(--primary-ring);
 }
 
 /* ========================================= */
@@ -685,6 +814,67 @@ h1 {
 .yes-no label:hover span {
     border-color: var(--border-strong);
     transform: translateY(-1px);
+}
+
+.yes-no label:has(input:checked) span {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px var(--primary-ring);
+}
+
+/* ========================================= */
+/* МОТИВАЦИЯ                                 */
+/* ========================================= */
+.motivation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.motivation-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.motivation-text {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    color: var(--text);
+    font-family: var(--font);
+}
+
+.motivation-num {
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 6px;
+    font-size: inherit;
+    font-family: inherit;
+}
+
+.motivation-scale {
+    display: flex;
+    gap: 0;
+    padding: 0 32px;
+}
+
+.motivation-scale .level-button {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    padding: 4px 2px;
+}
+
+.motivation-scale .level-button-visual {
+    max-width: none;
+    height: 40px;
 }
 
 /* ========================================= */
@@ -1022,31 +1212,6 @@ h1 {
 
     .people-pickers { grid-template-columns: 1fr; }
 
-    .scale-legend {
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        padding: 2px 28px 6px 0;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-    }
-    .scale-legend::-webkit-scrollbar { display: none; }
-
-    .scale-chip {
-        flex: none;
-        padding: 3px 9px 3px 6px;
-        font-size: 12px;
-    }
-
-    .skills-table td { padding: 5px; }
-    .skills-table tr.group-start td { padding-top: 14px; }
-    .skills-table .skill-name {
-        padding-right: 14px;
-        font-size: 13.5px;
-    }
-    .level-button { width: 48px; height: 44px; font-size: 14px; }
-
     .question {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -1062,6 +1227,32 @@ h1 {
         right: 12px;
         bottom: 12px;
         max-width: none;
+    }
+
+    .skills-table .col-name { width: 30%; }
+    .skills-table .col-lvl  { width: 14%; }
+
+    .skills-table .skill-name {
+        padding: 4px 8px;
+        font-size: 13px;
+    }
+
+    .skills-table tr.group-title td { padding: 12px 0; }
+    .group-title-text { font-size: 10.5px; padding: 0 10px; }
+
+    .level-button { padding: 3px 2px; }
+    .level-button-visual {
+        max-width: none;
+        height: 36px;
+        font-size: 13px;
+    }
+
+    .motivation-text { font-size: 14px; }
+    .motivation-scale { padding: 0 12px; }
+    .motivation-scale .level-button { padding: 3px 1px; }
+    .motivation-scale .level-button-visual {
+        height: 36px;
+        font-size: 13px;
     }
 }
 
@@ -1088,14 +1279,27 @@ h1 {
 
     h1 { font-size: 22px; }
 
-    .skills-table td { padding: 3px; }
+    .yes-no span { min-width: 66px; padding: 9px 14px; }
+
     .skills-table .skill-name {
-        padding-right: 10px;
+        padding: 3px 6px;
         font-size: 12.5px;
     }
-    .level-button { width: 42px; height: 40px; font-size: 13px; }
+    .skills-table tr.group-title td { padding: 10px 0; }
 
-    .yes-no span { min-width: 66px; padding: 9px 14px; }
+    .level-button { padding: 2px 1px; }
+    .level-button-visual {
+        height: 34px;
+        font-size: 12.5px;
+    }
+
+    .motivation-text { font-size: 13.5px; }
+    .motivation-scale { padding: 0 4px; }
+    .motivation-scale .level-button { padding: 2px 1px; }
+    .motivation-scale .level-button-visual {
+        height: 32px;
+        font-size: 12px;
+    }
 }
 /* ========================================= */
 /* ПЛАВНАЯ СМЕНА ТЕМЫ                        */
