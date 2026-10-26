@@ -2,9 +2,274 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание сессии</title>
+    <link rel="stylesheet" href="../styles/style.css">
+    
+    <style>
+        /* Форма добавления участника */
+        .add-participant-form {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .add-participant-form .form-input {
+            flex: 1;
+        }
+
+        /* Список участников */
+        .participants-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 16px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-height: 20px;
+        }
+        .participant-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-secondary, #f3f4f6);
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border, #e5e7eb);
+        }
+        .participant-name {
+            font-weight: 500;
+            color: var(--text-primary, #111827);
+        }
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted, #6b7280);
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s;
+        }
+        .remove-btn:hover {
+            color: #ef4444;
+        }
+
+        /* Подсказка */
+        .hint-text {
+            font-size: 14px;
+            color: var(--text-muted, #6b7280);
+            margin: 0;
+        }
+
+        /* Переключатель (Toggle) */
+        .toggle-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border, #e5e7eb);
+        }
+        .toggle-label {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-primary, #111827);
+        }
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 26px;
+        }
+        .toggle-input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: var(--border, #d1d5db);
+            transition: .3s;
+            border-radius: 26px;
+        }
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #fff;
+            transition: .3s;
+            border-radius: 50%;
+        }
+        .toggle-input:checked + .toggle-slider {
+            background-color: var(--primary, #2563eb);
+        }
+        .toggle-input:checked + .toggle-slider:before {
+            transform: translateX(22px);
+        }
+
+        /* Блок действий */
+        .actions-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+        .btn-secondary {
+            padding: 12px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            border: 1px solid var(--border, #e5e7eb);
+            background: var(--card-bg, #fff);
+            color: inherit;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
 
+<!-- Инлайновые SVG-иконки -->
+<svg style="display: none">
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+<!-- ШАПКА -->
+<header class="topbar">
+    <div class="topbar__left">
+        <a href="index.html" class="topbar__logo">TeamDistribute</a>
+        <nav class="topbar__nav">
+            <a href="#" class="topbar__link">Создание сессии</a>
+        </nav>
+    </div>
+    <div class="topbar__right">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тему">
+            <svg class="icon icon-moon" width="18" height="18"><use href="#i-moon"/></svg>
+            <svg class="icon icon-sun" width="18" height="18"><use href="#i-sun"/></svg>
+        </button>
+        <div class="user-menu">
+            <button class="user-menu__trigger" id="user-menu-trigger">
+                <span class="user-menu__avatar">ОП</span>
+                <span class="user-menu__name">Организатор</span>
+                <svg class="icon icon-chevron" width="16" height="16"><use href="#i-chevron"/></svg>
+            </button>
+            <div class="user-menu__dropdown" id="user-menu-dropdown">
+                <div class="user-menu__header">
+                    <span class="user-menu__avatar user-menu__avatar--lg">ОП</span>
+                    <div>
+                        <div class="user-menu__name">Организатор</div>
+                        <div class="user-menu__role">Организатор</div>
+                    </div>
+                </div>
+                <a href="index.html" class="user-menu__item">Выйти из сессии</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="page">
+    <section class="content-card">
+        <header class="content-header">
+            <h1>Создание новой сессии</h1>
+            <p>Задайте название, добавьте участников и настройте параметры распределения.</p>
+        </header>
+
+        <!-- Название сессии -->
+        <div class="form-group" style="margin-bottom: 24px;">
+            <label for="session-name" class="form-label">Название сессии</label>
+            <input type="text" id="session-name" class="form-input" placeholder="Например: Осенний хакатон 2024">
+        </div>
+
+        <!-- Список участников -->
+        <h2 style="margin: 0 0 8px; font-size: 18px;">Список участников</h2>
+        <p style="margin: 0 0 16px; color: var(--text-muted, #6b7280); font-size: 14px;">Добавьте участников вручную. Это необязательный шаг.</p>
+        
+        <div class="add-participant-form">
+            <input type="text" id="participant-name" class="form-input" placeholder="Имя участника">
+            <button type="button" class="btn-secondary" id="add-participant-btn">Добавить</button>
+        </div>
+
+        <ul id="participants-list" class="participants-list">
+            <!-- Сюда JS будет добавлять участников -->
+        </ul>
+
+        <p class="hint-text"> Можно пропустить – тогда участники сами зарегистрируются при подключении</p>
+
+        <!-- Участие организатора -->
+        <div class="toggle-group">
+            <span class="toggle-label">Участвовать самому в распределении?</span>
+            <div class="toggle-switch">
+                <input type="checkbox" id="organizer-participate" class="toggle-input">
+                <label for="organizer-participate" class="toggle-slider"></label>
+            </div>
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="actions-row">
+            <button type="button" class="btn-primary" id="create-session-btn">Создать сессию</button>
+        </div>
+    </section>
+</main>
+
+<script src="../scripts/common.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const addBtn = document.getElementById('add-participant-btn');
+        const nameInput = document.getElementById('participant-name');
+        const list = document.getElementById('participants-list');
+        const createBtn = document.getElementById('create-session-btn');
+
+        // Добавление участника
+        const addParticipant = () => {
+            const name = nameInput.value.trim();
+            if (!name) return;
+
+            const li = document.createElement('li');
+            li.className = 'participant-item';
+            
+            const span = document.createElement('span');
+            span.className = 'participant-name';
+            span.textContent = name;
+
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove-btn';
+            removeBtn.innerHTML = '<svg width="16" height="16"><use href="#i-close"/></svg>';
+            removeBtn.addEventListener('click', () => li.remove());
+
+            li.append(span, removeBtn);
+            list.appendChild(li);
+            
+            nameInput.value = '';
+            nameInput.focus();
+        };
+
+        addBtn.addEventListener('click', addParticipant);
+        nameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addParticipant();
+            }
+        });
+
+        // Создание сессии
+        createBtn.addEventListener('click', () => {
+            const sessionName = document.getElementById('session-name').value.trim();
+            if (!sessionName) {
+                alert('Пожалуйста, введите название сессии.');
+                return;
+            }
+            alert(`Сессия "${sessionName}" успешно создана! (Это заглушка)`);
+        });
+    });
+</script>
 </body>
 </html>
