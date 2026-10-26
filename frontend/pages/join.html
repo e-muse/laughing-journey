@@ -2,9 +2,163 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подключение к сессии</title>
+    <link rel="stylesheet" href="../styles/style.css">
+    <style>
+        .join-names {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .join-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border: 1px solid var(--border, #e5e7eb);
+            border-radius: 12px;
+            background: var(--card-bg, #fff);
+            cursor: pointer;
+            text-align: left;
+            font: inherit;
+            color: inherit;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        .join-name:hover { border-color: var(--primary, #2563eb); }
+        .join-name.is-selected {
+            border-color: var(--primary, #2563eb);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, .25);
+        }
+        .join-name .user-avatar { flex-shrink: 0; }
+        .join-name .name-text { font-weight: 600; }
+        .join-name.is-connected {
+            opacity: .5;
+            cursor: default;
+        }
+        .join-name.is-connected:hover { border-color: var(--border, #e5e7eb); }
+        .join-name .name-status {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-muted, #6b7280);
+        }
+    </style>
 </head>
 <body>
 
+<svg style="display: none">
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+    </symbol>
+</svg>
+
+<main class="page">
+
+    <header class="topbar">
+        <a class="topbar-back" href="index.html">
+            <svg width="18" height="18"><use href="#i-back"/></svg>
+            <span>На главную</span>
+        </a>
+        <div class="topbar-right">
+            <button type="button" class="icon-btn theme-toggle">
+                <svg class="icon-moon" width="18" height="18"><use href="#i-moon"/></svg>
+                <svg class="icon-sun" width="18" height="18"><use href="#i-sun"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <section class="content-card">
+
+        <header class="content-header">
+            <h1>Вы присоединяетесь к сессии «Хакатон 2025»</h1>
+            <p class="description">Организатор: Иван Петров</p>
+        </header>
+
+        <section class="content-section">
+            <h2>Выберите себя в списке</h2>
+            <p class="section-description">
+                Если вас нет в списке — попросите организатора добавить вас
+                или зарегистрируйтесь при подключении.
+            </p>
+
+            <div class="join-names" id="joinNames"></div>
+        </section>
+
+        <div class="actions">
+            <button type="button" class="btn-primary" id="joinBtn" disabled>
+                Подключиться
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    (function () {
+        const people = [
+            { name: 'Иван Петров', connected: false },
+            { name: 'Мария Смирнова', connected: true },
+            { name: 'Алексей Кузнецов', connected: false },
+            { name: 'Ольга Попова', connected: true },
+            { name: 'Дмитрий Соколов', connected: false }
+        ];
+
+        const wrap = document.getElementById('joinNames');
+        const joinBtn = document.getElementById('joinBtn');
+        let selected = -1;
+
+        function initials(name) {
+            return name.split(' ').filter(Boolean).slice(0, 2)
+                .map(w => w[0].toUpperCase()).join('');
+        }
+
+        function render() {
+            wrap.innerHTML = '';
+            people.forEach((p, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'join-name' +
+                    (p.connected ? ' is-connected' : '') +
+                    (i === selected ? ' is-selected' : '');
+
+                btn.innerHTML = `
+                    <span class="user-avatar">${initials(p.name)}</span>
+                    <span class="name-text">${p.name}</span>
+                    ${p.connected ? '<span class="name-status">уже подключился</span>' : ''}
+                `;
+
+                if (!p.connected) {
+                    btn.addEventListener('click', () => {
+                        selected = i;
+                        joinBtn.disabled = false;
+                        render();
+                    });
+                }
+
+                wrap.appendChild(btn);
+            });
+        }
+
+        render();
+
+        joinBtn.addEventListener('click', () => {
+            // заглушка
+        });
+    })();
+</script>
+
+<script src="../scripts/common.js"></script>
 </body>
 </html>
