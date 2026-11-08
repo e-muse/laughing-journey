@@ -96,10 +96,12 @@ createBtn.addEventListener('click', () => {
     }
 
     // Валидация участников
+    /*
     if (participants.length === 0 && !isOrganizerParticipating) {
         showToast('Ошибка: Нельзя создать пустую сессию', 'error');
         return;
     }
+    */
 
     // Формируем данные для отправки (заглушка)
     const sessionData = {
