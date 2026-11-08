@@ -258,7 +258,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .delete-btn {
+        /*.delete-btn {
             background: none;
             border: none;
             color: var(--danger-color);
@@ -270,7 +270,7 @@
             transition: transform 0.1s;
         }
 
-        .delete-btn:hover { transform: scale(1.2); }
+        .delete-btn:hover { transform: scale(1.2); }*/
 
         .hint {
             display: block;
@@ -329,7 +329,7 @@
             border-radius: 8px; font-size: 0.9rem; opacity: 0;
             transition: opacity 0.3s; pointer-events: none; z-index: 1000;
         }
-        .toast.show { opacity: 1; }
+        /*.toast.show { opacity: 1; } */
         :root[data-theme="dark"] .toast { background-color: #e0e0e0; color: #121212; }
     </style>
 </head>
@@ -403,7 +403,7 @@
             <div class="form-group">
                 <label>Список участников <span style="font-weight: normal; color: var(--text-muted);">(необязательно)</span></label>
                 <div class="input-row">
-                    <input type="text" id="participantName" placeholder="Введите имя участника">
+                    <label for="participantName"></label><input id="participantName" placeholder="Введите имя участника" type="text">
                     <button type="button" class="btn btn-secondary" id="addBtn">Добавить</button>
                 </div>
                 <ul class="participants-list" id="participantsList"></ul>
