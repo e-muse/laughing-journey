@@ -1,0 +1,190 @@
+/* ========================================= */
+/* ПРОГРЕСС                                  */
+/* ========================================= */
+.progress {
+    position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 150; pointer-events: none;
+}
+.progress-fill {
+    height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--progress-start), var(--progress-end));
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 0 8px rgba(37, 99, 235, 0.35);
+}
+
+.section-progress {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0;
+}
+
+.section-description-text { min-width: 0; }
+
+/* ========================================= */
+/* КНОПКА СПРАВКИ                            */
+/* ========================================= */
+.btn-help {
+    flex: none; display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 8px; vertical-align: middle; margin-left: 6px;
+    border: 1px solid var(--border); border-radius: var(--radius-pill);
+    background: transparent; color: var(--text-subtle); cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn-help:hover { background: var(--surface-2); border-color: var(--border-strong); color: var(--text-muted); }
+.btn-help svg { display: block; flex: none; }
+.btn-help-chevron { transition: transform 0.25s ease; }
+.content-section:has(.scale-help.open) .btn-help-chevron { transform: rotate(-180deg); }
+
+/* ========================================= */
+/* СПРАВКА ПО ШКАЛЕ                          */
+/* ========================================= */
+.scale-help {
+    display: grid; grid-template-rows: 0fr; margin-bottom: 0;
+    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1), margin 0.3s ease;
+}
+.scale-help.open { grid-template-rows: 1fr; margin-bottom: 16px; }
+.scale-help-content {
+    overflow: hidden; padding: 0 14px; border-radius: var(--radius-sm);
+    background: transparent; transition: padding 0.3s ease, background 0.3s ease;
+}
+.scale-help.open .scale-help-content { padding: 10px 14px; background: var(--surface-2); }
+.scale-help-list {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;
+    opacity: 0; transition: opacity 0.25s ease;
+}
+.scale-help.open .scale-help-list { opacity: 1; }
+.scale-help-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.5; }
+.scale-help-badge {
+    flex: none; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; color: #fff; font-size: 11px; font-weight: 700;
+}
+.scale-help-desc { color: var(--text-muted); padding-top: 2px; }
+
+/* ========================================= */
+/* ТАБЛИЦА НАВЫКОВ                           */
+/* ========================================= */
+.skills-table-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
+.skills-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.skills-table .col-name { width: 32%; }
+.skills-table .col-lvl  { width: 13.6%; }
+.skills-table td { padding: 0; text-align: center; vertical-align: middle; }
+.skills-table .skill-name {
+    padding: 5px 8px; text-align: center; font-size: 14px; font-weight: 600;
+    letter-spacing: -0.01em; white-space: normal;
+}
+
+.level-button {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 100%; padding: 5px 3px; background: transparent;
+    border: none; cursor: pointer; user-select: none;
+}
+.level-button-visual {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; max-width: 120px; height: 40px; margin: 0 auto;
+    border: 1px solid var(--border); border-radius: var(--radius-xs);
+    background: var(--surface-2); color: var(--text-subtle);
+    font-size: 14px; font-weight: 600;
+    transition: border-color 0.18s, background 0.18s, color 0.18s;
+}
+.level-button:hover .level-button-visual { border-color: var(--border-strong); }
+.level-button:has(input:focus-visible) .level-button-visual { outline: 2px solid var(--primary); outline-offset: 2px; }
+.level-button:has(input:checked) .level-button-visual {
+    background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 3px 10px var(--primary-ring);
+}
+
+/* ========================================= */
+/* РАЗДЕЛИТЕЛИ ТАБЛИЦЫ                       */
+/* ========================================= */
+.skills-table tr.group-title td {
+    position: relative; padding: 14px 0; text-align: center; border: none; line-height: 1.2;
+}
+.skills-table tr.group-title:first-of-type td { padding-top: 4px; }
+.skills-table tr.group-title td::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%;
+    height: 1px; background: var(--border); transform: translateY(-50%);
+}
+.group-title-text {
+    position: relative; z-index: 1; display: inline-block; padding: 0 12px;
+    background: var(--surface); font-size: 11px; font-weight: 700;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.2;
+}
+
+/* ========================================= */
+/* МОТИВАЦИЯ                                 */
+/* ========================================= */
+.motivation-list { display: flex; flex-direction: column; gap: 16px; }
+.motivation-item { display: flex; flex-direction: column; gap: 10px; padding: 0; background: transparent; border: none; }
+.motivation-text {
+    font-size: 15px; font-weight: 500; line-height: 1.55; letter-spacing: -0.005em;
+    color: var(--text); font-family: var(--font);
+}
+.motivation-num { font-weight: 600; color: var(--text-muted); margin-right: 6px; font-size: inherit; font-family: inherit; }
+.motivation-scale { display: flex; gap: 0; padding: 0 32px; }
+.motivation-scale .level-button { flex: 1 1 0; min-width: 0; width: auto; height: auto; padding: 4px 2px; }
+.motivation-scale .level-button-visual { max-width: none; height: 40px; }
+
+/* ========================================= */
+/* МАСТЕР (WIZARD)                           */
+/* ========================================= */
+.survey-step { display: none; }
+.survey-step.active { display: block; }
+
+.wizard-nav {
+    display: flex; align-items: center; gap: 12px; margin-top: 22px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.wizard-nav .btn-primary { margin-left: auto; }
+
+/* ========================================= */
+/* ОШИБКИ                                    */
+/* ========================================= */
+.field-invalid { animation: shake 0.35s ease-out; }
+.field-invalid .skill-name, .field-invalid .motivation-text { color: var(--danger); }
+.field-invalid .level-button-visual { border-color: var(--danger); }
+
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+
+/* ========================================= */
+/* МОБИЛЬНАЯ                                 */
+/* ========================================= */
+@media (max-width: 720px) {
+    /* Вертикальная мобильная таблица */
+    .skills-table, .skills-table tbody, .skills-table tr, .skills-table td { display: block; width: 100%; }
+    .skills-table colgroup, .skills-table .col-name, .skills-table .col-lvl { display: none; }
+
+    .skills-table tr {
+        display: flex; flex-wrap: wrap; align-items: center;
+        padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .skills-table tr.group-title { display: block; border-bottom: none; padding: 20px 0 10px; text-align: left; }
+    .skills-table tr.group-title td::before { display: none; }
+    .group-title-text { background: transparent; padding: 0; font-size: 12px; }
+
+    .skills-table .skill-name {
+        width: 100%; padding: 0 0 10px 0; text-align: left; font-size: 14px; font-weight: 600;
+    }
+
+    .skills-table td.skill-level { flex: 1; padding: 0 2px; display: flex; justify-content: center; }
+    .level-button { width: 100%; padding: 0; }
+    .level-button-visual { max-width: 100%; height: 42px; font-size: 14px; }
+
+    .motivation-text { font-size: 14px; }
+    .motivation-scale { padding: 0 12px; }
+    .motivation-scale .level-button { padding: 3px 1px; }
+    .motivation-scale .level-button-visual { height: 36px; font-size: 13px; }
+}
+
+@media (max-width: 480px) {
+    .skills-table .skill-name { padding: 3px 6px; font-size: 12.5px; }
+    .skills-table tr.group-title td { padding: 10px 0; }
+
+    .level-button { padding: 2px 1px; }
+    .level-button-visual { height: 34px; font-size: 12.5px; }
+
+    .motivation-text { font-size: 13.5px; }
+    .motivation-scale { padding: 0 4px; }
+    .motivation-scale .level-button { padding: 2px 1px; }
+    .motivation-scale .level-button-visual { height: 32px; font-size: 12px; }
+}

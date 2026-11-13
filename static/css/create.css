@@ -1,0 +1,143 @@
+.create-field {
+    margin-bottom: 22px;
+}
+
+.create-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+.create-label-hint {
+    color: var(--text-subtle);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.create-row {
+    display: flex;
+    gap: 10px;
+}
+
+.create-row .form-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.create-row .btn-sm {
+    flex: none;
+    white-space: nowrap;
+}
+
+/* ========================================= */
+/* ПЕРЕКЛЮЧАТЕЛЬ                             */
+/* ========================================= */
+.create-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+}
+
+.create-toggle {
+    position: relative;
+    flex: none;
+    width: 42px;
+    height: 24px;
+}
+
+.create-toggle input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.create-toggle-slider {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-pill);
+    background: var(--border-strong);
+    transition: background 0.22s;
+}
+
+.create-toggle-slider::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: var(--chip-shadow);
+    transition: transform 0.22s ease;
+}
+
+.create-toggle:has(input:checked) .create-toggle-slider {
+    background: var(--primary);
+}
+
+.create-toggle:has(input:checked) .create-toggle-slider::before {
+    transform: translateX(18px);
+}
+
+.create-toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.create-toggle-text strong {
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+.create-toggle-text span {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* ========================================= */
+/* СПИСОК УЧАСТНИКОВ                         */
+/* ========================================= */
+.create-participants {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.create-participants:empty {
+    display: none;
+}
+
+.create-participants:not(:empty) {
+    margin-top: 8px;
+}
+
+/* ========================================= */
+/* ФУТЕР                                     */
+/* ========================================= */
+.create-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 20px;
+    margin-top: 4px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 540px) {
+    .create-row {
+        flex-direction: column;
+    }
+    .create-row .btn-sm {
+        width: 100%;
+    }
+}

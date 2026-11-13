@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Результат распределения{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="page result-page">
+
+    <header class="topbar">
+        <a class="topbar-back" href="{{ url_for('session.view', session_id=session.id) }}">
+            <svg width="18" height="18"><use href="#i-back"/></svg>
+            <span>К сессии</span>
+        </a>
+        <h1 class="topbar-title" id="sessionTitle"></h1>
+
+        <div class="topbar-right">
+            <div class="user-menu">
+                <button type="button" class="user-chip">
+                    <span class="avatar avatar--sm avatar--primary" id="currentAvatar"></span>
+                    <span class="user-name" id="currentUserName"></span>
+                    <svg width="14" height="14"><use href="#i-chevron"/></svg>
+                </button>
+
+                <div class="user-menu-popup">
+                    <div class="user-menu-header">
+                        <span class="avatar avatar--primary" id="menuAvatar"></span>
+                        <div class="user-menu-info">
+                            <div class="user-menu-name" id="menuUserName"></div>
+                            <div class="user-menu-role" id="menuUserRole"></div>
+                        </div>
+                    </div>
+                    <div class="user-menu-divider"></div>
+                    <a class="user-menu-item is-danger" href="{{ url_for('main.logout') }}">
+                        <svg width="16" height="16"><use href="#i-logout"/></svg>
+                        <span>Выйти из сессии</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="content-card">
+
+        <section class="content-section">
+            <h2>Результат распределения</h2>
+
+            <div class="result-metrics">
+                <div class="result-metric">
+                    <div class="result-metric-val" id="m-total">0</div>
+                    <div class="result-metric-label">Всего участников</div>
+                </div>
+                <div class="result-metric">
+                    <div class="result-metric-val" id="m-teams">0</div>
+                    <div class="result-metric-label">Команд</div>
+                </div>
+                <div class="result-metric">
+                    <div class="result-metric-val" id="m-avg">0</div>
+                    <div class="result-metric-label">Человек в команде</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Состав команд</h2>
+            <div class="result-teams" id="teamsGrid"></div>
+        </section>
+
+        <footer class="result-footer">
+            <button type="button" class="btn-primary" id="btnReform">Переформировать</button>
+        </footer>
+
+    </section>
+
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.SESSION = {
+        id: {{ session.id|tojson }},
+        title: {{ session.title|tojson }},
+        organizer: {{ session.organizer|tojson }},
+        teams: {{ teams|tojson }}
+    };
+    window.CURRENT_USER = {{ current_user|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/result.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}Сессия{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/session.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="page session-page">
+
+    <header class="topbar">
+        <h1 class="topbar-title" id="sessionTitle"></h1>
+
+        <div class="topbar-right">
+            <div class="user-menu">
+                <button type="button" class="user-chip">
+                    <span class="avatar avatar--sm avatar--primary" id="currentAvatar"></span>
+                    <span class="user-name" id="currentUserName"></span>
+                    <svg width="14" height="14"><use href="#i-chevron"/></svg>
+                </button>
+
+                <div class="user-menu-popup">
+                    <div class="user-menu-header">
+                        <span class="avatar avatar--primary" id="menuAvatar"></span>
+                        <div class="user-menu-info">
+                            <div class="user-menu-name" id="menuUserName"></div>
+                            <div class="user-menu-role" id="menuUserRole"></div>
+                        </div>
+                    </div>
+
+                    <a class="user-menu-item is-danger" href="{{ url_for('main.logout') }}">
+                        <svg width="16" height="16"><use href="#i-logout"/></svg>
+                        <span>Выйти из сессии</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="content-card session-card">
+
+        <header class="session-meta">
+            <span class="session-chip session-chip--organizer">
+                <svg width="14" height="14"><use href="#i-crown"/></svg>
+                <span>Организатор:</span>
+                <b id="organizerName"></b>
+            </span>
+            <span class="session-chip session-chip--copy" id="copyCodeBtn">
+                <span>Код сессии:</span>
+                <b id="sessionCode"></b>
+                <svg width="16" height="16"><use href="#i-copy"/></svg>
+            </span>
+        </header>
+
+        <section class="session-overview">
+            <div class="overview-copy">
+                <div class="overview-icon">
+                    <svg width="22" height="22"><use href="#i-users"/></svg>
+                </div>
+                <div>
+                    <h2>Участники проекта</h2>
+                </div>
+            </div>
+
+            <div class="overview-progress">
+                <div class="overview-numbers">
+                    <strong id="connectedCount">0</strong>
+                    <span>из <b id="totalCount">0</b> подключились</span>
+                </div>
+                <div class="progress-track">
+                    <span id="connectionProgress" style="width:0%"></span>
+                </div>
+                <small id="surveyProgressText"></small>
+            </div>
+        </section>
+
+        <section class="session-grid">
+            <div class="session-main-column">
+
+                <section class="session-panel survey-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Ваша анкета</h2>
+                        </div>
+                        <span class="mini-status mini-status--pending" id="mySurveyStatus">
+                            Не заполнена
+                        </span>
+                    </div>
+
+                    <div class="survey-callout">
+                        <div class="survey-callout-icon">
+                            <svg width="20" height="20"><use href="#i-check"/></svg>
+                        </div>
+                        <div class="survey-callout-text">
+                            <strong id="surveyCalloutTitle">Расскажите о своих навыках</strong>
+                        </div>
+                        <a href="{{ url_for('survey.view', session_id=session.id) }}" class="btn-primary btn-sm" id="surveyAction">
+                            Перейти к анкете
+                        </a>
+                    </div>
+                </section>
+
+                <section class="session-panel participants-panel">
+                    <div class="panel-heading participants-heading">
+                        <div>
+                            <h2>Список участников</h2>
+                        </div>
+                        <button type="button" class="btn-secondary btn-sm btn-add" id="openAddModal">
+                            <svg width="16" height="16"><use href="#i-plus"/></svg>
+                            Добавить участника
+                        </button>
+                    </div>
+
+                    <div class="participant-list-head">
+                        <span>УЧАСТНИК</span>
+                        <span>СТАТУС</span>
+                    </div>
+
+                    <div class="participant-list" id="participantList"></div>
+                </section>
+            </div>
+
+            <aside class="session-side-column" id="organizerPanel">
+
+                <section class="session-panel distribution-panel">
+                    <div class="panel-heading compact-heading">
+                        <div>
+                            <h2>Параметры распределения</h2>
+                        </div>
+                    </div>
+
+                    <div class="mode-switch">
+                        <button type="button" class="mode-option is-active" data-mode="size">По размеру</button>
+                        <button type="button" class="mode-option" data-mode="count">По количеству</button>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="teamValue" id="teamValueLabel">
+                            Участников в команде
+                        </label>
+                        <div class="number-field">
+                            <button type="button" class="number-step" data-step="-1">−</button>
+                            <input id="teamValue" type="number" min="1" max="20" value="3">
+                            <button type="button" class="number-step" data-step="1">+</button>
+                        </div>
+                    </div>
+
+                    <div class="distribution-summary">
+                        <span>Участников для распределения</span>
+                        <strong id="eligibleCount">0</strong>
+                    </div>
+
+                    <div class="distribution-summary">
+                        <span>Анкеты заполнены</span>
+                        <strong id="completedCount">0 / 0</strong>
+                    </div>
+                </section>
+
+                <section class="organizer-notice" id="organizerNotice">
+                    <div class="notice-icon">!</div>
+                    <div>
+                        <strong id="noticeTitle">Пока рано формировать команды</strong>
+                        <span id="noticeText"></span>
+                    </div>
+                </section>
+            </aside>
+        </section>
+
+        <footer class="session-footer">
+            <div class="footer-status" id="footerStatus">
+                <span class="footer-status-dot" id="footerStatusDot"></span>
+                <span id="footerStatusText">Ожидание заполнения анкет</span>
+            </div>
+
+            <button type="button" class="btn-primary btn-form-teams" id="formTeamsBtn" disabled>
+                Сформировать команды
+                <span>→</span>
+            </button>
+        </footer>
+    </section>
+</main>
+
+<div class="modal-backdrop" id="addModal">
+    <section class="add-modal">
+        <button type="button" class="modal-close" id="closeAddModal">
+            <svg width="19" height="19"><use href="#i-x"/></svg>
+        </button>
+
+        <div class="modal-icon">
+            <svg width="22" height="22"><use href="#i-plus"/></svg>
+        </div>
+
+        <h2 id="modalTitle">Добавить участника</h2>
+        <p>Добавьте человека в список сессии. Он сможет подключиться по приглашению.</p>
+
+        <form id="addParticipantForm">
+            <label class="field-label" for="newParticipantName">Имя участника</label>
+            <input
+                    class="form-input"
+                    id="newParticipantName"
+                    type="text"
+                    maxlength="50"
+                    placeholder="Например, Анна Смирнова"
+                    autocomplete="off"
+                    required
+            >
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary btn-sm" id="cancelAdd">Отмена</button>
+                <button type="submit" class="btn-primary btn-sm">Добавить</button>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.SESSION = {
+        id: {{ session.id|tojson }},
+        title: {{ session.title|tojson }},
+        code: {{ session.code|tojson }},
+        organizer: {{ session.organizer|tojson }},
+        organizer_in_distribution: {{ session.organizer_in_distribution|tojson }},
+        participants: {{ session.participants|tojson }}
+    };
+    window.CURRENT_USER = {{ current_user|tojson }};
+    window.MIN_PARTICIPANTS = {{ min_participants|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/session.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,77 @@
+.join-names {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+}
+
+.join-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.join-name:hover {
+    border-color: var(--border-strong);
+    background: var(--surface);
+}
+
+.join-name.is-selected {
+    border-color: var(--primary);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+.join-name-text {
+    font-weight: 600;
+}
+
+.join-name-crown {
+    color: var(--warning);
+    vertical-align: middle;
+    margin-left: 6px;
+}
+
+.join-select-action {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.join-add-form {
+    display: flex;
+    gap: 10px;
+}
+
+.join-add-form .form-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.join-add-form .btn-primary {
+    flex: none;
+    white-space: nowrap;
+}
+
+.join-password {
+    margin-top: 10px;
+}
+
+@media (max-width: 540px) {
+    .join-add-form {
+        flex-direction: column;
+    }
+    .join-add-form .btn-primary {
+        width: 100%;
+    }
+}

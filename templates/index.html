@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Система формирования сбалансированных команд{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="page home-page">
+
+    <section class="home-hero">
+        <h1>Система формирования сбалансированных команд</h1>
+        <p>Автоматизируйте распределение участников по проектным командам на основе их навыков и мотивации</p>
+    </section>
+
+    <div class="home-cards">
+
+        <div class="content-card home-card">
+            <h2>Запустить сессию</h2>
+            <p>Создайте сессию, добавьте участников и запустите формирование команд</p>
+            <a href="{{ url_for('main.create') }}" class="btn-primary">Создать сессию</a>
+        </div>
+
+        <div class="content-card home-card">
+            <h2>Присоединиться к сессии</h2>
+            <p>Введите код сессии, который прислал организатор</p>
+            <form class="home-join-form" id="joinCodeForm">
+                <input type="text" class="form-input" id="joinCodeInput" placeholder="Код сессии" autocomplete="off">
+                <button type="submit" class="btn-primary">Войти</button>
+            </form>
+        </div>
+
+    </div>
+
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+{% endblock %}

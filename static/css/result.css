@@ -1,0 +1,120 @@
+.result-page { max-width: 1180px; }
+
+/* ========================================= */
+/* МЕТРИКИ                                   */
+/* ========================================= */
+.result-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.result-metric {
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+}
+
+.result-metric-val {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--text);
+}
+
+.result-metric-label {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ========================================= */
+/* КОМАНДЫ                                   */
+/* ========================================= */
+.result-teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.result-team {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+}
+
+.result-team-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.result-team-head h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+.result-team-head span {
+    color: var(--text-subtle);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.result-team-members {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.result-team-member {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.result-team-member .participant-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 13.5px;
+    font-weight: 500;
+}
+
+/* ========================================= */
+/* ФУТЕР                                     */
+/* ========================================= */
+.result-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 20px;
+    margin-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+/* ========================================= */
+/* МОБИЛЬНАЯ                                 */
+/* ========================================= */
+@media (max-width: 540px) {
+    .result-metrics {
+        gap: 10px;
+    }
+    .result-metric {
+        padding: 14px;
+    }
+    .result-metric-val {
+        font-size: 22px;
+    }
+    .result-metric-label {
+        font-size: 12px;
+    }
+}

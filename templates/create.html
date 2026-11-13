@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Создание сессии{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/create.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="page">
+
+    <header class="topbar">
+        <a class="topbar-back" href="{{ url_for('main.index') }}">
+            <svg width="18" height="18"><use href="#i-back"/></svg>
+            <span>На главную</span>
+        </a>
+    </header>
+
+    <form class="content-card" id="createForm">
+
+        <section class="content-section">
+            <h2>Создание сессии</h2>
+            <p class="section-description">
+                Введите название и своё имя. Участников можно добавить сейчас
+                или дождаться, пока они подключатся сами
+            </p>
+        </section>
+
+        <div class="create-field">
+            <label class="create-label" for="sessionName">Название сессии</label>
+            <input class="form-input" type="text" id="sessionName" autocomplete="off" maxlength="80">
+        </div>
+
+        <div class="create-field">
+            <label class="create-label" for="organizerName">Ваше имя</label>
+            <input class="form-input" type="text" id="organizerName" autocomplete="off" maxlength="50">
+        </div>
+
+        <div class="create-field">
+            <label class="create-label" for="sessionPassword">
+                Пароль организатора <span class="create-label-hint">необязательно</span>
+            </label>
+            <input class="form-input" type="password" id="sessionPassword" autocomplete="new-password" maxlength="50">
+        </div>
+
+        <div class="create-field">
+            <label class="create-toggle-row">
+                <span class="create-toggle">
+                    <input type="checkbox" id="participateToggle">
+                    <span class="create-toggle-slider"></span>
+                </span>
+                <span class="create-toggle-text">
+                    <strong>Участвовать в распределении</strong>
+                    <span>Добавить себя в список участников</span>
+                </span>
+            </label>
+        </div>
+
+        <div class="create-field">
+            <label class="create-label" for="participantName">
+                Участники <span class="create-label-hint">необязательно</span>
+            </label>
+            <div class="create-row">
+                <input class="form-input" type="text" id="participantName" placeholder="Имя участника" autocomplete="off" maxlength="50">
+                <button type="button" class="btn-secondary btn-sm" id="addParticipantBtn">Добавить</button>
+            </div>
+            <ul class="create-participants" id="participantsList"></ul>
+        </div>
+
+        <div class="create-footer">
+            <button type="submit" class="btn-primary">Создать сессию</button>
+        </div>
+
+    </form>
+
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/create.js') }}"></script>
+{% endblock %}
