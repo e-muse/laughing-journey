@@ -8,66 +8,96 @@
 }
 
 .home-hero {
-    max-width: 900px;
+    position: relative;
+    max-width: 780px;
     margin: 0 auto;
     text-align: center;
 }
 
+/* Мягкое «облако» под hero: точки в центре не мешают читать заголовок и подзаголовок */
+.home-hero::before {
+    content: "";
+    position: absolute;
+    inset: -20px -60px;
+    background: radial-gradient(
+        ellipse 70% 100% at 50% 50%,
+        var(--bg) 0%,
+        var(--bg) 35%,
+        transparent 80%
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
 .home-hero h1 {
-    margin: 0 0 16px;
-    font-size: 34px;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    color: var(--primary);
+    margin: 0 0 14px;
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    color: var(--text);
 }
 
 .home-hero p {
-    margin: 0;
+    margin: 0 auto;
+    max-width: 560px;
     color: var(--text-muted);
-    font-size: 18px;
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 1.55;
 }
 
 .home-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px;
+    gap: 20px;
 }
 
 .home-card {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: 32px;
+    gap: 14px;
+    padding: 28px;
 }
 
 .home-card h2 {
     margin: 0;
-    font-size: 22px;
-    letter-spacing: -0.015em;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
 }
 
 .home-card p {
     flex: 1;
     margin: 0;
     color: var(--text-muted);
+    font-size: 14px;
     line-height: 1.55;
 }
 
 .home-card .btn-primary {
     text-align: center;
     text-decoration: none;
+    align-self: flex-start;
 }
 
 .home-join-form {
     display: flex;
-    gap: 10px;
+    gap: 8px;
 }
 
 .home-join-form .form-input {
     flex: 1;
     min-width: 0;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+    text-transform: uppercase;      /* вводится и отображается КАПСОМ */
+}
+
+/* Плейсхолдер – обычной строкой «Код сессии», без капса и разрежённого трекинга */
+.home-join-form .form-input::placeholder {
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: 400;
 }
 
 .home-join-form .btn-primary {
@@ -78,7 +108,7 @@
 @media (max-width: 720px) {
     .home-page { gap: 32px; }
     .home-hero h1 { font-size: 26px; }
-    .home-hero p { font-size: 16px; }
-    .home-cards { gap: 16px; }
-    .home-card { padding: 24px; }
+    .home-hero p { font-size: 15px; }
+    .home-cards { gap: 14px; }
+    .home-card { padding: 22px; }
 }

@@ -18,10 +18,21 @@
     const participants = [];
     const colors = ['', 'avatar--violet', 'avatar--teal', 'avatar--amber', 'avatar--rose'];
 
+    function getOrganizerName() {
+        return organizerInput.value.trim().replace(/\s+/g, ' ');
+    }
+
     function getSelfName() {
         if (!toggle.checked) return null;
-        const name = organizerInput.value.trim().replace(/\s+/g, ' ');
+        const name = getOrganizerName();
         return name.length >= 2 ? name : null;
+    }
+
+    function hasOrganizerNameConflict() {
+        const org = getOrganizerName();
+        if (org.length < 2) return null;
+        const orgLower = org.toLowerCase();
+        return participants.find(p => p.name.toLowerCase() === orgLower) || null;
     }
 
     /* =============================================================
@@ -84,14 +95,14 @@
             return false;
         }
 
-        const selfName = getSelfName();
-        if (selfName && selfName.toLocaleLowerCase('ru') === name.toLocaleLowerCase('ru')) {
-            App.showToast('Вы уже добавлены через переключатель', 'error');
+        const org = getOrganizerName();
+        if (org.length >= 2 && org.toLowerCase() === name.toLowerCase()) {
+            App.showToast('Имя совпадает с именем организатора', 'error');
             nameInput.select();
             return false;
         }
 
-        if (participants.some(p => p.name.toLocaleLowerCase('ru') === name.toLocaleLowerCase('ru'))) {
+        if (participants.some(p => p.name.toLowerCase() === name.toLowerCase())) {
             App.showToast('Такой участник уже есть в списке', 'error');
             nameInput.select();
             return false;
@@ -119,6 +130,16 @@
     toggle.addEventListener('change', renderParticipants);
     organizerInput.addEventListener('input', renderParticipants);
 
+    organizerInput.addEventListener('blur', () => {
+        const conflict = hasOrganizerNameConflict();
+        if (conflict) {
+            App.showToast(
+                `Участник «${conflict.name}» уже есть в списке. Измените имя организатора или удалите участника`,
+                'error'
+            );
+        }
+    });
+
     /* =============================================================
        ОТПРАВКА
     ============================================================= */
@@ -132,9 +153,19 @@
             return;
         }
 
-        const organizerName = organizerInput.value.trim().replace(/\s+/g, ' ');
+        const organizerName = getOrganizerName();
         if (organizerName.length < 2) {
             App.showToast('Введите ваше имя', 'error');
+            organizerInput.focus();
+            return;
+        }
+
+        const conflict = hasOrganizerNameConflict();
+        if (conflict) {
+            App.showToast(
+                `Участник «${conflict.name}» уже есть в списке. Измените имя организатора или удалите участника`,
+                'error'
+            );
             organizerInput.focus();
             return;
         }

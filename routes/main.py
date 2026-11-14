@@ -43,7 +43,7 @@ def create_post():
     code = generate_code()
 
     organizer_id = 1
-    organizer_in_distribution = bool(data.get('participate'))
+    organizer_in_distribution = data.get('participate') is True
 
     participants = []
     next_id = 2
@@ -57,9 +57,13 @@ def create_post():
             'organizer': True,
         })
 
+    organizer_lower = organizer.lower()
+
     for raw in extra:
         name = str(raw).strip()
         if len(name) < 2:
+            continue
+        if name.lower() == organizer_lower:
             continue
         if any(p['name'].lower() == name.lower() for p in participants):
             continue
@@ -142,7 +146,8 @@ def join_post(session_id):
     person = next((p for p in participants if p['name'].lower() == name.lower()), None)
 
     if person is None:
-        new_id = max((p['id'] for p in participants), default=0) + 1
+        taken = {session_data['organizer_id']} | {p['id'] for p in participants}
+        new_id = max(taken) + 1
         person = {
             'id': new_id,
             'name': name,

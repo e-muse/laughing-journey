@@ -107,10 +107,11 @@
 
 /* ========================================= */
 /* СПИСОК УЧАСТНИКОВ                         */
+/* Стиль – идентичен списку на странице сессии */
 /* ========================================= */
 .create-participants {
     list-style: none;
-    margin: 0;
+    margin: 8px 0 0;
     padding: 0;
 }
 
@@ -118,8 +119,10 @@
     display: none;
 }
 
-.create-participants:not(:empty) {
-    margin-top: 8px;
+/* У первой строки нет верхней границы – иначе под полем ввода висит одинокая линия.
+   У второй и далее – граница между строками (из базового .participant-row). */
+.create-participants .participant-row:first-child {
+    border-top: none;
 }
 
 /* ========================================= */
@@ -128,14 +131,18 @@
 .create-footer {
     display: flex;
     justify-content: flex-end;
-    padding-top: 20px;
-    margin-top: 4px;
-    border-top: 1px solid var(--border);
+    margin-top: 20px;
 }
 
 @media (max-width: 540px) {
     .create-row {
         flex-direction: column;
+    }
+    /* flex: 1 в column-направлении задаёт flex-basis: 0% по высоте
+       и перебивает height: 46px – поле сплющивается, фиксим */
+    .create-row .form-input {
+        flex: none;
+        width: 100%;
     }
     .create-row .btn-sm {
         width: 100%;

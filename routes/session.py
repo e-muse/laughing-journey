@@ -33,6 +33,7 @@ def data(session_id):
         ok=True,
         participants=session_data['participants'],
         organizer_in_distribution=session_data.get('organizer_in_distribution', False),
+        teams_ready=bool(session_data.get('teams')),
     )
 
 
@@ -50,11 +51,15 @@ def add_participant(session_id):
     if len(name) < 2:
         return jsonify(ok=False, error='Введите имя участника (не менее 2 символов)'), 400
 
+    if name.lower() == session_data['organizer'].lower():
+        return jsonify(ok=False, error='Имя совпадает с именем организатора'), 400
+
     participants = session_data['participants']
     if any(p['name'].lower() == name.lower() for p in participants):
         return jsonify(ok=False, error='Такой участник уже есть в списке'), 400
 
-    new_id = max((p['id'] for p in participants), default=0) + 1
+    taken = {session_data['organizer_id']} | {p['id'] for p in participants}
+    new_id = max(taken) + 1
     participants.append({
         'id': new_id,
         'name': name,
@@ -62,7 +67,10 @@ def add_participant(session_id):
         'survey': False,
         'organizer': False,
     })
-    return jsonify(ok=True, participants=participants)
+
+    session_data['teams'] = None
+
+    return jsonify(ok=True, participants=participants, teams_ready=False)
 
 
 @bp.route('/<session_id>/remove-participant', methods=['POST'])
@@ -89,4 +97,7 @@ def remove_participant(session_id):
         return jsonify(ok=False, error='Нельзя удалить себя'), 400
 
     participants.remove(target)
-    return jsonify(ok=True, participants=participants)
+
+    session_data['teams'] = None
+
+    return jsonify(ok=True, participants=participants, teams_ready=False)

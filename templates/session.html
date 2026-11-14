@@ -130,7 +130,8 @@
                         </div>
                     </div>
 
-                    <div class="mode-switch">
+                    <div class="mode-switch" data-mode="size">
+                        <div class="mode-switch-thumb"></div>
                         <button type="button" class="mode-option is-active" data-mode="size">По размеру</button>
                         <button type="button" class="mode-option" data-mode="count">По количеству</button>
                     </div>
@@ -187,11 +188,13 @@
             <svg width="19" height="19"><use href="#i-x"/></svg>
         </button>
 
-        <div class="modal-icon">
-            <svg width="22" height="22"><use href="#i-plus"/></svg>
+        <div class="modal-header">
+            <div class="modal-icon">
+                <svg width="20" height="20"><use href="#i-plus"/></svg>
+            </div>
+            <h2 id="modalTitle">Добавить участника</h2>
         </div>
 
-        <h2 id="modalTitle">Добавить участника</h2>
         <p>Добавьте человека в список сессии. Он сможет подключиться по приглашению.</p>
 
         <form id="addParticipantForm">
@@ -222,6 +225,8 @@
         code: {{ session.code|tojson }},
         organizer: {{ session.organizer|tojson }},
         organizer_in_distribution: {{ session.organizer_in_distribution|tojson }},
+        teams_ready: {{ (session.teams is not none)|tojson }},
+        distribution_params: {{ session.distribution_params|tojson }},
         participants: {{ session.participants|tojson }}
     };
     window.CURRENT_USER = {{ current_user|tojson }};

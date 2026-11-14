@@ -47,4 +47,6 @@ def submit(session_id):
             p['survey'] = True
             break
 
+    session_data['teams'] = None
+
     return jsonify(ok=True)

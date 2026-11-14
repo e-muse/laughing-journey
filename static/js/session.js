@@ -11,6 +11,7 @@
     const participants = SESSION.participants;
 
     let distributionMode = 'size';
+    let dirty = false;
     let confirmingId = null;
     let confirmTimer = null;
 
@@ -67,6 +68,7 @@
             }
             participants.length = 0;
             participants.push(...data.participants);
+            SESSION.teams_ready = false;
             render();
             App.showToast('Участник удалён');
         } catch (_) {
@@ -163,10 +165,24 @@
 
         if (stats.ready) {
             dot.classList.add('is-ready');
-            text.textContent = 'Все анкеты заполнены — можно формировать команды';
+            text.textContent = 'Все анкеты заполнены – можно формировать команды';
         } else {
             dot.classList.remove('is-ready');
             text.textContent = 'Ожидание заполнения анкет';
+        }
+    }
+
+    function updateSubmitButton() {
+        const btn = document.getElementById('formTeamsBtn');
+        const stats = getStats();
+        if (SESSION.teams_ready && !dirty) {
+            btn.innerHTML = 'К результату <span>→</span>';
+            btn.disabled = false;
+            btn.dataset.action = 'view';
+        } else {
+            btn.innerHTML = 'Сформировать команды <span>→</span>';
+            btn.disabled = !stats.ready;
+            btn.dataset.action = 'distribute';
         }
     }
 
@@ -181,8 +197,6 @@
             `${stats.completed} из ${stats.total} анкет заполнено`;
         document.getElementById('eligibleCount').textContent = stats.total;
         document.getElementById('completedCount').textContent = `${stats.completed} / ${stats.total}`;
-
-        document.getElementById('formTeamsBtn').disabled = !stats.ready;
 
         const notice      = document.getElementById('organizerNotice');
         const noticeTitle = document.getElementById('noticeTitle');
@@ -203,6 +217,7 @@
 
         updateFooterStatus(stats);
         updateDistributionHint();
+        updateSubmitButton();
     }
 
     function updateDistributionHint() {
@@ -272,6 +287,7 @@
             closeModal();
             participants.length = 0;
             participants.push(...data.participants);
+            SESSION.teams_ready = false;
             render();
             App.showToast('Участник добавлен');
         } catch (_) {
@@ -279,13 +295,21 @@
         }
     });
 
+    function markDirty() {
+        dirty = true;
+        updateSubmitButton();
+    }
+
     document.querySelectorAll('.mode-option').forEach(button => {
         button.addEventListener('click', () => {
+            if (distributionMode === button.dataset.mode) return;
             distributionMode = button.dataset.mode;
+            document.querySelector('.mode-switch').dataset.mode = distributionMode;
             document.querySelectorAll('.mode-option').forEach(opt => {
                 opt.classList.toggle('is-active', opt === button);
             });
             updateDistributionHint();
+            markDirty();
         });
     });
 
@@ -297,12 +321,21 @@
                 Math.min(Number(input.max), Number(input.value) + Number(button.dataset.step))
             );
             updateDistributionHint();
+            markDirty();
         });
     });
 
-    document.getElementById('teamValue').addEventListener('input', updateDistributionHint);
+    document.getElementById('teamValue').addEventListener('input', () => {
+        updateDistributionHint();
+        markDirty();
+    });
 
     document.getElementById('formTeamsBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('formTeamsBtn');
+        if (btn.dataset.action === 'view') {
+            window.location.href = `/session/${SESSION.id}/result`;
+            return;
+        }
         if (!getStats().ready) return;
 
         const input = document.getElementById('teamValue');
@@ -336,7 +369,6 @@
         const status = document.getElementById('mySurveyStatus');
         const title = document.getElementById('surveyCalloutTitle');
         const action = document.getElementById('surveyAction');
-        const calloutIcon = document.querySelector('.survey-callout-icon');
 
         const inDistribution = !CURRENT_USER.organizer || SESSION.organizer_in_distribution;
 
@@ -351,22 +383,29 @@
             status.className = 'mini-status mini-status--done';
             title.textContent = 'Ваша анкета сохранена';
             action.textContent = 'Редактировать';
-            if (calloutIcon) {
-                calloutIcon.style.background = 'rgba(22,163,74,.10)';
-                calloutIcon.style.color = '#16a34a';
-            }
         } else {
             status.textContent = 'Не заполнена';
             status.className = 'mini-status mini-status--pending';
             title.textContent = 'Расскажите о своих навыках';
             action.textContent = 'Перейти к анкете';
-            if (calloutIcon) {
-                calloutIcon.style.background = '';
-                calloutIcon.style.color = '';
-            }
         }
     }
 
+    function initDistributionParams() {
+        const params = SESSION.distribution_params || { mode: 'size', value: 3 };
+        distributionMode = params.mode || 'size';
+
+        const sw = document.querySelector('.mode-switch');
+        if (sw) sw.dataset.mode = distributionMode;
+        document.querySelectorAll('.mode-option').forEach(opt => {
+            opt.classList.toggle('is-active', opt.dataset.mode === distributionMode);
+        });
+
+        const input = document.getElementById('teamValue');
+        if (input) input.value = params.value || 3;
+    }
+
+    initDistributionParams();
     renderSurveyBlock();
 
     if (isParticipant) {
@@ -387,12 +426,24 @@
             const data = await resp.json();
             if (!data.ok) return;
             if (confirmingId !== null) return;
+
             const oldJson = JSON.stringify(participants);
             const newJson = JSON.stringify(data.participants);
             if (oldJson !== newJson) {
                 participants.length = 0;
                 participants.push(...data.participants);
                 render();
+            }
+
+            const me = data.participants.find(p => p.id === CURRENT_USER.id);
+            if (me && me.survey !== CURRENT_USER.survey) {
+                CURRENT_USER.survey = me.survey;
+                renderSurveyBlock();
+            }
+
+            if (data.teams_ready !== SESSION.teams_ready) {
+                SESSION.teams_ready = data.teams_ready;
+                updateSubmitButton();
             }
         } catch (_) {
             // тихо игнорируем сетевые сбои

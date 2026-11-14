@@ -362,15 +362,6 @@
         form.querySelectorAll('.field-invalid').forEach(el => el.classList.remove('field-invalid'));
     }
 
-    function collect(names, numeric = false) {
-        const out = {};
-        for (const name of names) {
-            const value = form.querySelector(`input[name="${name}"]:checked`).value;
-            out[name] = numeric ? Number(value) : value;
-        }
-        return out;
-    }
-
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
 

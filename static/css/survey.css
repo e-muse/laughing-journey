@@ -2,21 +2,21 @@
 /* ПРОГРЕСС                                  */
 /* ========================================= */
 .progress {
-    position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 150; pointer-events: none;
+    position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 150; pointer-events: none;
 }
 .progress-fill {
     height: 100%; width: 0;
-    background: linear-gradient(90deg, var(--progress-start), var(--progress-end));
+    background: var(--primary);
     transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    box-shadow: 0 0 8px rgba(37, 99, 235, 0.35);
 }
 
 .section-progress {
     margin-left: auto;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 500;
-    color: var(--text-muted);
+    color: var(--text-subtle);
     letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
 }
 
 .section-description-text { min-width: 0; }
@@ -26,7 +26,7 @@
 /* ========================================= */
 .btn-help {
     flex: none; display: inline-flex; align-items: center; gap: 4px;
-    padding: 4px 8px; vertical-align: middle; margin-left: 6px;
+    padding: 3px 8px; vertical-align: middle; margin-left: 6px;
     border: 1px solid var(--border); border-radius: var(--radius-pill);
     background: transparent; color: var(--text-subtle); cursor: pointer;
     transition: background 0.15s, color 0.15s, border-color 0.15s;
@@ -41,12 +41,12 @@
 /* ========================================= */
 .scale-help {
     display: grid; grid-template-rows: 0fr; margin-bottom: 0;
-    transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1), margin 0.3s ease;
+    transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), margin 0.28s ease;
 }
 .scale-help.open { grid-template-rows: 1fr; margin-bottom: 16px; }
 .scale-help-content {
     overflow: hidden; padding: 0 14px; border-radius: var(--radius-sm);
-    background: transparent; transition: padding 0.3s ease, background 0.3s ease;
+    background: transparent; transition: padding 0.28s ease, background 0.28s ease;
 }
 .scale-help.open .scale-help-content { padding: 10px 14px; background: var(--surface-2); }
 .scale-help-list {
@@ -57,7 +57,8 @@
 .scale-help-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.5; }
 .scale-help-badge {
     flex: none; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
-    border-radius: 50%; color: #fff; font-size: 11px; font-weight: 700;
+    border-radius: 50%; color: #fff; font-size: 11px; font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
 .scale-help-desc { color: var(--text-muted); padding-top: 2px; }
 
@@ -70,27 +71,29 @@
 .skills-table .col-lvl  { width: 13.6%; }
 .skills-table td { padding: 0; text-align: center; vertical-align: middle; }
 .skills-table .skill-name {
-    padding: 5px 8px; text-align: center; font-size: 14px; font-weight: 600;
-    letter-spacing: -0.01em; white-space: normal;
+    padding: 5px 8px; text-align: center; font-size: 14px; font-weight: 500;
+    letter-spacing: -0.005em; white-space: normal;
 }
 
 .level-button {
     position: relative; display: flex; align-items: center; justify-content: center;
-    width: 100%; height: 100%; padding: 5px 3px; background: transparent;
+    width: 100%; height: 100%; padding: 4px 3px; background: transparent;
     border: none; cursor: pointer; user-select: none;
 }
 .level-button-visual {
     display: flex; align-items: center; justify-content: center;
-    width: 100%; max-width: 120px; height: 40px; margin: 0 auto;
+    width: 100%; max-width: 110px; height: 38px; margin: 0 auto;
     border: 1px solid var(--border); border-radius: var(--radius-xs);
-    background: var(--surface-2); color: var(--text-subtle);
-    font-size: 14px; font-weight: 600;
-    transition: border-color 0.18s, background 0.18s, color 0.18s;
+    background: var(--surface); color: var(--text-subtle);
+    font-size: 13.5px; font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
 .level-button:hover .level-button-visual { border-color: var(--border-strong); }
 .level-button:has(input:focus-visible) .level-button-visual { outline: 2px solid var(--primary); outline-offset: 2px; }
 .level-button:has(input:checked) .level-button-visual {
-    background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 3px 10px var(--primary-ring);
+    background: var(--primary); border-color: var(--primary); color: #fff;
+    box-shadow: none;
 }
 
 /* ========================================= */
@@ -106,23 +109,23 @@
 }
 .group-title-text {
     position: relative; z-index: 1; display: inline-block; padding: 0 12px;
-    background: var(--surface); font-size: 11px; font-weight: 700;
-    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.2;
+    background: var(--surface); font-size: 11px; font-weight: 500;
+    color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.2;
 }
 
 /* ========================================= */
 /* МОТИВАЦИЯ                                 */
 /* ========================================= */
-.motivation-list { display: flex; flex-direction: column; gap: 16px; }
+.motivation-list { display: flex; flex-direction: column; gap: 18px; }
 .motivation-item { display: flex; flex-direction: column; gap: 10px; padding: 0; background: transparent; border: none; }
 .motivation-text {
-    font-size: 15px; font-weight: 500; line-height: 1.55; letter-spacing: -0.005em;
+    font-size: 14.5px; font-weight: 400; line-height: 1.55; letter-spacing: -0.005em;
     color: var(--text); font-family: var(--font);
 }
-.motivation-num { font-weight: 600; color: var(--text-muted); margin-right: 6px; font-size: inherit; font-family: inherit; }
+.motivation-num { font-weight: 500; color: var(--text-subtle); margin-right: 6px; font-size: inherit; font-family: inherit; font-variant-numeric: tabular-nums; }
 .motivation-scale { display: flex; gap: 0; padding: 0 32px; }
-.motivation-scale .level-button { flex: 1 1 0; min-width: 0; width: auto; height: auto; padding: 4px 2px; }
-.motivation-scale .level-button-visual { max-width: none; height: 40px; }
+.motivation-scale .level-button { flex: 1 1 0; min-width: 0; width: auto; height: auto; padding: 3px 2px; }
+.motivation-scale .level-button-visual { max-width: none; height: 38px; }
 
 /* ========================================= */
 /* МАСТЕР (WIZARD)                           */
@@ -131,7 +134,7 @@
 .survey-step.active { display: block; }
 
 .wizard-nav {
-    display: flex; align-items: center; gap: 12px; margin-top: 22px; padding-top: 20px;
+    display: flex; align-items: center; gap: 10px; margin-top: 22px; padding-top: 18px;
     border-top: 1px solid var(--border);
 }
 
@@ -158,17 +161,17 @@
         display: flex; flex-wrap: wrap; align-items: center;
         padding: 12px 0; border-bottom: 1px solid var(--border);
     }
-    .skills-table tr.group-title { display: block; border-bottom: none; padding: 20px 0 10px; text-align: left; }
+    .skills-table tr.group-title { display: block; border-bottom: none; padding: 18px 0 10px; text-align: left; }
     .skills-table tr.group-title td::before { display: none; }
-    .group-title-text { background: transparent; padding: 0; font-size: 12px; }
+    .group-title-text { background: transparent; padding: 0; font-size: 11.5px; }
 
     .skills-table .skill-name {
-        width: 100%; padding: 0 0 10px 0; text-align: left; font-size: 14px; font-weight: 600;
+        width: 100%; padding: 0 0 10px 0; text-align: left; font-size: 14px; font-weight: 500;
     }
 
     .skills-table td.skill-level { flex: 1; padding: 0 2px; display: flex; justify-content: center; }
     .level-button { width: 100%; padding: 0; }
-    .level-button-visual { max-width: 100%; height: 42px; font-size: 14px; }
+    .level-button-visual { max-width: 100%; height: 40px; font-size: 13.5px; }
 
     .motivation-text { font-size: 14px; }
     .motivation-scale { padding: 0 12px; }

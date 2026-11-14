@@ -55,7 +55,7 @@ def distribute(session_id):
     if value is None:
         value = params.get('value') or 3
     try:
-        value = int(value)
+        value = max(1, int(value))
     except (TypeError, ValueError):
         value = 3
 

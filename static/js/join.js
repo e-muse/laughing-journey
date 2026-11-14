@@ -2,6 +2,7 @@
     'use strict';
 
     const SESSION = window.SESSION;
+    const ORGANIZER_LOWER = SESSION.organizer.toLowerCase();
 
     document.getElementById('sessionTitle').textContent = SESSION.title;
     document.getElementById('sessionCode').textContent = SESSION.code;
@@ -19,14 +20,14 @@
 
     function updateSelectPasswordVisibility() {
         const person = selectedIndex >= 0 ? SESSION.people[selectedIndex] : null;
-        const show = SESSION.has_password && person && person.name === SESSION.organizer;
+        const show = SESSION.has_password && person && person.name.toLowerCase() === ORGANIZER_LOWER;
         selectPassInput.style.display = show ? '' : 'none';
         if (!show) selectPassInput.value = '';
     }
 
     function updateAddPasswordVisibility() {
         const name = addInput.value.trim();
-        const show = SESSION.has_password && name === SESSION.organizer;
+        const show = SESSION.has_password && name.toLowerCase() === ORGANIZER_LOWER;
         addPassInput.style.display = show ? '' : 'none';
         if (!show) addPassInput.value = '';
     }
@@ -76,9 +77,8 @@
     joinBtn.addEventListener('click', () => {
         if (selectedIndex < 0) return;
         const person = SESSION.people[selectedIndex];
-        const pass = (person.name === SESSION.organizer && SESSION.has_password)
-            ? selectPassInput.value
-            : '';
+        const isOrg = person.name.toLowerCase() === ORGANIZER_LOWER;
+        const pass = (isOrg && SESSION.has_password) ? selectPassInput.value : '';
         submitJoin(person.name, pass);
     });
 
@@ -86,9 +86,8 @@
         e.preventDefault();
         const name = addInput.value.trim().replace(/\s+/g, ' ');
         if (name.length < 2) { addInput.focus(); return; }
-        const pass = (name === SESSION.organizer && SESSION.has_password)
-            ? addPassInput.value
-            : '';
+        const isOrg = name.toLowerCase() === ORGANIZER_LOWER;
+        const pass = (isOrg && SESSION.has_password) ? addPassInput.value : '';
         submitJoin(name, pass);
     });
 
